@@ -1,5 +1,5 @@
 import * as D from './domain.js';
-// REQ-01–09: view layer; every mutation delegates to guarded domain functions.
+// REQ-01–10: view layer; every mutation delegates to guarded domain functions.
 let state=D.createState(), user=state.users[0], selected='m8', historyId=null, filter='all',notice='',error=false,photo=null;
 const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const time=t=>t===null||t===undefined?'—':new Date(t).toLocaleString([], {month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'});
@@ -7,13 +7,16 @@ const localValue=t=>{const d=new Date(t);return new Date(t-d.getTimezoneOffset()
 const btn=(label,action,attrs='',cls='')=>`<button type="button" class="${cls}" data-action="${action}" ${attrs}>${label}</button>`;
 const badge=(label,cls='')=>`<span class="badge ${cls}">${esc(label)}</span>`;
 const current=()=>historyId?state.events.find(e=>e.id===historyId):(D.openFor(state,selected)||state.events.filter(e=>e.machineId===selected&&e.closedAt!==null).at(-1));
-const status=e=>!e?'Running':e.closedAt!==null?'Handled':D.activeLocks(e).length?'Locked out':e.firstGoodAt!==null?'Awaiting closeout':'Open';
+const status=D.repairStatus;
+// REQ-10, FR-028 (A4-CR-4): two independent text labels per Open repairs row; hue only reinforces.
+const slug=t=>String(t).toLowerCase().replace(/[^a-z]+/g,'-').replace(/^-|-$/g,'');
+const rowLabels=(e,h)=>`<span class="row-labels"><span class="row-status is-${slug(status(e))}"><span class="sr-only">Repair status: </span>${esc(status(e))}</span>${h?`<span class="row-handover is-${h.overdue?'overdue':slug(h.label)}"><span class="sr-only">Handover: </span>${esc(h.label)}</span>`:''}</span>`;
 function render(){
  const open=state.events.filter(e=>e.closedAt===null),locked=open.filter(e=>D.activeLocks(e).length),m=D.machine(state,selected),e=current(),sh=D.shiftAt(state.now);
  $('#app').innerHTML=`<header><div class="brand"><span class="mark">P</span><div>PRESSROOM <small>MAINTENANCE WORKSPACE</small></div></div><div class="identity"><span class="demo">V2 / DEMO</span><label>Working as<select id="user">${state.users.map(u=>`<option value="${u.id}" ${u.id===user.id?'selected':''}>${esc(u.name)} · ${u.role} · ${u.shift}</option>`).join('')}</select></label></div></header>
  <div class="shell"><aside><div class="aside-title">FLOOR OVERVIEW</div><h1>Keep the next<br>shift moving.</h1><p class="muted">One record from the first stop<br>to the next good part.</p><div class="metrics"><div><strong>${open.length}</strong><span>Unclosed records</span></div><div><strong>${locked.length}</strong><span>Locked out</span></div></div>
  <div class="section-label">MACHINES <span>${state.machines.length} assets</span></div><div class="tabs">${btn('All machines','all','',filter==='all'?'active':'')}${btn('Open repairs','open','',filter==='open'?'active':'')}</div>
- <nav aria-label="Machines">${state.machines.filter(m=>filter==='all'||D.openFor(state,m.id)).map(m=>{const e=D.openFor(state,m.id),sum=e&&D.summary(e),h=e&&D.handover(state,e);return `<div class="machine ${selected===m.id?'selected':''} ${h?.overdue?'overdue':''}">${btn(`<span><b>${esc(m.name)}</b><small>${esc(m.nickname)} · Line ${m.line}</small></span>${badge(status(e),e?'warn':'good')}`,'select',`data-machine="${m.id}"`,'machine-select')}${e?`<p>${esc(sum.next)}</p><small>${esc(sum.shift)} · ${esc(sum.last)}</small><div>${badge(h.label,h.overdue?'danger':'')}</div>`:`${btn('Report stop','report',`data-machine="${m.id}"`,'report')}`}</div>`;}).join('')||'<p>No open repairs.</p>'}</nav>
+ <nav aria-label="Machines">${state.machines.filter(m=>filter==='all'||D.openFor(state,m.id)).map(m=>{const e=D.openFor(state,m.id),sum=e&&D.summary(e),h=e&&D.handover(state,e);return `<div class="machine ${selected===m.id?'selected':''} ${h?.overdue?'overdue':''}">${btn(`<span class="machine-name"><b>${esc(m.name)}</b><small>${esc(m.nickname)} · Line ${m.line}</small></span>${rowLabels(e,h)}`,'select',`data-machine="${m.id}"`,'machine-select')}${e?`<p>${esc(sum.next)}</p><small>${esc(sum.shift)} · ${esc(sum.last)}</small>`:`${btn('Report stop','report',`data-machine="${m.id}"`,'report')}`}</div>`;}).join('')||'<p>No open repairs.</p>'}</nav>
  <div class="aside-foot">Mock plant · 6 assets<br>Records reset when you reload.</div></aside>
  <main><div class="clock"><div><span class="eyebrow">DEMO CLOCK · ${sh.name.toUpperCase()} SHIFT</span><strong>${time(state.now)}</strong></div><div class="clock-actions">${btn('+15 min','advance','data-minutes="15"')}${btn('+1 hour','advance','data-minutes="60"')}${btn('Next shift','next-shift')}<details><summary>Set time</summary><form id="clock-form"><label>Advance to<input name="clock" type="datetime-local" value="${localValue(state.now)}" required></label><button>Advance</button></form></details>${btn('Reset demo','reset','','quiet')}</div></div>
  <div id="notice" role="status" aria-live="polite" class="notice ${error?'error':''}" ${notice?'':'hidden'}>${esc(notice)}</div>
@@ -27,7 +30,7 @@ function render(){
 function pendingView(m){
  const pending=D.openRecords(state,m.id).filter(n=>n.firstGoodAt!==null);
  const active=D.activeFor(state,m.id);
- return `<section class="card"><div class="section-label">PENDING CLOSEOUT <span>${pending.length} records · production may have resumed</span></div>${active?btn(`View active stop ${esc(active.id)}`,'history',`data-event="${active.id}"`,'quiet'):''}${pending.map(n=>btn(`<span><b>${esc(n.id)} · ${esc(n.reason||'Reason pending')}</b> · ${D.downtime(state,n)} min</span>${badge(D.handover(state,n).overdue?'Closeout · Not acknowledged':'Awaiting closeout',D.handover(state,n).overdue?'danger':'')}`,'history',`data-event="${n.id}"`,'history-row')).join('')||'<p class="muted">No resumed intervals awaiting paperwork.</p>'}</section>`;
+ return `<section class="card"><div class="section-label">PENDING CLOSEOUT <span>${pending.length} records · production may have resumed</span></div>${active?btn(`View active stop ${esc(active.id)}`,'history',`data-event="${active.id}"`,'quiet'):''}${pending.map(n=>btn(`<span><b>${esc(n.id)} · ${esc(n.reason||'Reason pending')}</b> · ${D.downtime(state,n)} min</span>${badge(D.handover(state,n).overdue?'Closeout · Handover overdue':'Awaiting closeout',D.handover(state,n).overdue?'danger':'')}`,'history',`data-event="${n.id}"`,'history-row')).join('')||'<p class="muted">No resumed intervals awaiting paperwork.</p>'}</section>`;
 }
 function energyView(e,m,source,closed){
  const active=D.activeLocks(e).find(l=>l.source===source),records=e.locks.filter(l=>l.source===source),decision=D.sourceDecision(e,source),applicable=D.sourceApplicable(e,source);
