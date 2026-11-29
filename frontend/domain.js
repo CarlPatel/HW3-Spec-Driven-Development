@@ -198,6 +198,7 @@ export function summary(e) {
   };
 }
 // REQ-07, F-04: notes cannot satisfy responsibility acceptance.
+// REQ-07/10, FR-017 (A4-CR-4): the overdue state is the text cue "Handover overdue".
 function isolationFingerprint(e) {
   return JSON.stringify({locks: e.locks, sourceDecisions: e.sourceDecisions});
 }
@@ -207,8 +208,15 @@ export function handover(s, e) {
   const ack = [...e.acknowledgments].reverse().find(a => a.shiftStart === sh.start && a.isolationFingerprint === fingerprint);
   const changed = prior && !ack && e.acknowledgments.some(a => a.shiftStart === sh.start);
   return {prior, ack, label: ack ? 'Acknowledged' : prior ?
-    (s.now - sh.start >= 30 * 60000 ? 'Not acknowledged' : changed ? 'Reacknowledgment required' : 'Awaiting acknowledgment') : 'Current shift',
+    (s.now - sh.start >= 30 * 60000 ? 'Handover overdue' : changed ? 'Reacknowledgment required' : 'Awaiting acknowledgment') : 'Current shift',
     overdue: prior && !ack && s.now - sh.start >= 30 * 60000};
+}
+// REQ-05/10, FR-010/011/028 (A4-CR-4): one repair-status vocabulary for list and machine view.
+export function repairStatus(e) {
+  if (!e) return 'Running';
+  if (e.closedAt !== null) return 'Handled';
+  if (activeLocks(e).length) return 'Locked out';
+  return e.firstGoodAt !== null ? 'Awaiting closeout' : 'Open';
 }
 export function acknowledge(s, e, u) {
   editable(e); role(u, ['Technician', 'Shift Supervisor']);

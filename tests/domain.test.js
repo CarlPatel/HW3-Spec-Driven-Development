@@ -88,7 +88,7 @@ test('REQ-04/05: photo-only entry, empty refusal, stamps and latest next-action 
 test('F-04: overdue explicit handover persists across current-shift notes',()=>{
  const [s,e]=setup(at(5));D.advanceClock(s,at(6,29));assert.equal(D.handover(s,e).label,'Awaiting acknowledgment');
  D.advanceClock(s,at(6,30));assert.ok(D.handover(s,e).overdue);D.addEntry(s,e,maya,{found:'Starting work'});
- assert.equal(D.handover(s,e).label,'Not acknowledged');assert.equal(e.acknowledgments.length,0);
+ assert.equal(D.handover(s,e).label,'Handover overdue');assert.equal(e.acknowledgments.length,0);
  assert.throws(()=>D.acknowledge(s,e,op),/Technician/);assert.throws(()=>D.acknowledge(s,e,teo),/current clock shift/);
  D.acknowledge(s,e,maya);assert.equal(D.handover(s,e).label,'Acknowledged');D.addEntry(s,e,maya,{next:'Inspect seal'});
  assert.equal(D.handover(s,e).label,'Acknowledged');D.advanceClock(s,at(14,30));assert.ok(D.handover(s,e).overdue);
@@ -141,4 +141,31 @@ test('REQ-01–09: closed mutation, role violations and backward clock remain re
  assert.throws(()=>code(s,e,'Other'),/read-only/);assert.throws(()=>D.advanceClock(s,s.now-1),/only advance/);
  const n=D.openEvent(s,'p6','manual',teo);assert.throws(()=>D.applyLock(s,n,op,'Electrical'),/Technician/);
  assert.throws(()=>D.confirmGood(s,n,teo),/Operator/);
+});
+
+// REQ-10 / FR-011 / FR-017 / FR-028 (A4-CR-4): spec §6A shared fixture.
+test('A4-CR-4: seeded fixture keeps repair status and overdue handover independent (06:10 → 06:40)',()=>{
+ const s=D.createState();const row=id=>{const e=D.openFor(s,id);return {status:D.repairStatus(e),h:D.handover(s,e)};};
+ let m8=row('m8'),p12=row('p12');
+ assert.equal(m8.status,'Open');assert.equal(p12.status,'Locked out');
+ assert.equal(m8.h.overdue,false);assert.equal(p12.h.overdue,false);
+ assert.equal(m8.h.label,'Awaiting acknowledgment');assert.equal(p12.h.label,'Awaiting acknowledgment');
+ D.advanceClock(s,s.now+15*60000);D.advanceClock(s,s.now+15*60000);
+ m8=row('m8');p12=row('p12');
+ assert.equal(m8.status,'Open');assert.equal(p12.status,'Locked out');
+ assert.ok(m8.h.overdue);assert.ok(p12.h.overdue);
+ assert.equal(m8.h.label,'Handover overdue');assert.equal(p12.h.label,'Handover overdue');
+});
+test('A4-CR-4: repairStatus vocabulary covers running, open, locked out, awaiting closeout and handled',()=>{
+ assert.equal(D.repairStatus(undefined),'Running');
+ const [s,e]=setup(at(2,14),'p6');assert.equal(D.repairStatus(e),'Open');
+ const [l]=isolation(s,e);assert.equal(D.repairStatus(e),'Locked out');
+ D.advanceClock(s,at(2,40));release(s,e);assert.equal(D.repairStatus(e),'Open');
+ D.confirmGood(s,e,op);assert.equal(D.repairStatus(e),'Awaiting closeout');
+ code(s,e);D.closeEvent(s,e,teo);assert.equal(D.repairStatus(e),'Handled');
+});
+test('A4-CR-4: a record awaiting closeout that owes acknowledgment still represents its machine and can be overdue',()=>{
+ const [s,e]=setup(at(5,5),'p6');D.advanceClock(s,at(5,30));D.confirmGood(s,e,op);
+ D.advanceClock(s,at(6,30));assert.equal(D.openFor(s,'p6'),e);
+ assert.equal(D.repairStatus(e),'Awaiting closeout');assert.equal(D.handover(s,e).label,'Handover overdue');
 });
