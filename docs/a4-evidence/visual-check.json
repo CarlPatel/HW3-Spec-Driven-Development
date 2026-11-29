@@ -1,0 +1,509 @@
+{
+  "generatedAt": "2026-11-29T23:53:03.780Z",
+  "version": "candidate (frontend/ in this branch)",
+  "baselineNote": "Baseline values are not measured here; they come from the group's shared V2 baseline (separately deployed v2 branch).",
+  "browser": "Chrome/158.0.8127.38",
+  "viewport": {
+    "width": 768,
+    "height": 1024,
+    "deviceScaleFactor": 1,
+    "mobile": false
+  },
+  "zoom": "100%",
+  "states": {
+    "0610": {
+      "clock": "11月15日 06:10",
+      "activeTab": "Open repairs",
+      "innerWidth": 768,
+      "innerHeight": 1024,
+      "devicePixelRatio": 1,
+      "docScrollWidth": 753,
+      "docClientWidth": 753,
+      "horizontalScroll": false,
+      "rows": [
+        {
+          "machine": "Press 12",
+          "rowClass": "machine  ",
+          "status": {
+            "text": "Locked out",
+            "className": "row-status is-locked-out",
+            "color": "rgb(255, 255, 255)",
+            "background": "rgb(17, 27, 23)",
+            "backgroundAlpha": 1,
+            "backgroundFrom": "self",
+            "fontSizePx": 16,
+            "fontWeight": "700",
+            "rect": {
+              "left": 35,
+              "right": 140.03125,
+              "top": 555.8125,
+              "bottom": 587.8125
+            },
+            "clipped": false,
+            "inViewport": true,
+            "contrast": 17.603
+          },
+          "handover": {
+            "text": "Awaiting acknowledgment",
+            "className": "row-handover is-awaiting-acknowledgment",
+            "color": "rgb(43, 58, 51)",
+            "background": "rgb(255, 255, 255)",
+            "backgroundAlpha": 1,
+            "backgroundFrom": "self",
+            "fontSizePx": 16,
+            "fontWeight": "600",
+            "rect": {
+              "left": 35,
+              "right": 224,
+              "top": 593.8125,
+              "bottom": 643.8125
+            },
+            "clipped": false,
+            "inViewport": true,
+            "contrast": 11.961
+          },
+          "nextAction": {
+            "text": "Inspect pressure drop; electrical isolation still needed",
+            "fontSizePx": 11,
+            "color": "rgb(25, 51, 45)",
+            "background": "rgb(248, 250, 246)",
+            "contrast": 12.878
+          },
+          "opensRepair": true
+        },
+        {
+          "machine": "Molder 8",
+          "rowClass": "machine selected ",
+          "status": {
+            "text": "Open",
+            "className": "row-status is-open",
+            "color": "rgb(17, 27, 23)",
+            "background": "rgb(255, 255, 255)",
+            "backgroundAlpha": 1,
+            "backgroundFrom": "self",
+            "fontSizePx": 16,
+            "fontWeight": "700",
+            "rect": {
+              "left": 35,
+              "right": 97.390625,
+              "top": 801,
+              "bottom": 833
+            },
+            "clipped": false,
+            "inViewport": true,
+            "contrast": 17.603
+          },
+          "handover": {
+            "text": "Awaiting acknowledgment",
+            "className": "row-handover is-awaiting-acknowledgment",
+            "color": "rgb(43, 58, 51)",
+            "background": "rgb(255, 255, 255)",
+            "backgroundAlpha": 1,
+            "backgroundFrom": "self",
+            "fontSizePx": 16,
+            "fontWeight": "600",
+            "rect": {
+              "left": 35,
+              "right": 224,
+              "top": 839,
+              "bottom": 889
+            },
+            "clipped": false,
+            "inViewport": true,
+            "contrast": 11.961
+          },
+          "nextAction": {
+            "text": "Pressure test before restart",
+            "fontSizePx": 11,
+            "color": "rgb(25, 51, 45)",
+            "background": "rgb(255, 255, 255)",
+            "contrast": 13.524
+          },
+          "opensRepair": true
+        }
+      ]
+    },
+    "0640": {
+      "clock": "11月15日 06:40",
+      "activeTab": "Open repairs",
+      "innerWidth": 768,
+      "innerHeight": 1024,
+      "devicePixelRatio": 1,
+      "docScrollWidth": 753,
+      "docClientWidth": 753,
+      "horizontalScroll": false,
+      "rows": [
+        {
+          "machine": "Press 12",
+          "rowClass": "machine  overdue",
+          "status": {
+            "text": "Locked out",
+            "className": "row-status is-locked-out",
+            "color": "rgb(255, 255, 255)",
+            "background": "rgb(17, 27, 23)",
+            "backgroundAlpha": 1,
+            "backgroundFrom": "self",
+            "fontSizePx": 16,
+            "fontWeight": "700",
+            "rect": {
+              "left": 40,
+              "right": 145.03125,
+              "top": 555.8125,
+              "bottom": 587.8125
+            },
+            "clipped": false,
+            "inViewport": true,
+            "contrast": 17.603
+          },
+          "handover": {
+            "text": "Handover overdue",
+            "className": "row-handover is-overdue",
+            "color": "rgb(90, 21, 5)",
+            "background": "rgb(255, 244, 239)",
+            "backgroundAlpha": 1,
+            "backgroundFrom": "self",
+            "fontSizePx": 16,
+            "fontWeight": "800",
+            "rect": {
+              "left": 40,
+              "right": 216.765625,
+              "top": 593.8125,
+              "bottom": 627.8125
+            },
+            "clipped": false,
+            "inViewport": true,
+            "contrast": 12.588
+          },
+          "nextAction": {
+            "text": "Inspect pressure drop; electrical isolation still needed",
+            "fontSizePx": 11,
+            "color": "rgb(25, 51, 45)",
+            "background": "rgb(248, 250, 246)",
+            "contrast": 12.878
+          },
+          "opensRepair": true
+        },
+        {
+          "machine": "Molder 8",
+          "rowClass": "machine selected overdue",
+          "status": {
+            "text": "Open",
+            "className": "row-status is-open",
+            "color": "rgb(17, 27, 23)",
+            "background": "rgb(255, 255, 255)",
+            "backgroundAlpha": 1,
+            "backgroundFrom": "self",
+            "fontSizePx": 16,
+            "fontWeight": "700",
+            "rect": {
+              "left": 40,
+              "right": 102.390625,
+              "top": 785,
+              "bottom": 817
+            },
+            "clipped": false,
+            "inViewport": true,
+            "contrast": 17.603
+          },
+          "handover": {
+            "text": "Handover overdue",
+            "className": "row-handover is-overdue",
+            "color": "rgb(90, 21, 5)",
+            "background": "rgb(255, 244, 239)",
+            "backgroundAlpha": 1,
+            "backgroundFrom": "self",
+            "fontSizePx": 16,
+            "fontWeight": "800",
+            "rect": {
+              "left": 40,
+              "right": 216.765625,
+              "top": 823,
+              "bottom": 857
+            },
+            "clipped": false,
+            "inViewport": true,
+            "contrast": 12.588
+          },
+          "nextAction": {
+            "text": "Pressure test before restart",
+            "fontSizePx": 11,
+            "color": "rgb(25, 51, 45)",
+            "background": "rgb(255, 255, 255)",
+            "contrast": 13.524
+          },
+          "opensRepair": true
+        }
+      ]
+    }
+  },
+  "checks": [
+    {
+      "state": "0610",
+      "check": "no horizontal page scroll",
+      "pass": true,
+      "detail": "753/753"
+    },
+    {
+      "state": "0610",
+      "check": "viewport 768x1024 @1x",
+      "pass": true,
+      "detail": "768x1024@1"
+    },
+    {
+      "state": "0610",
+      "check": "Molder 8: status text \"Open\"",
+      "pass": true,
+      "detail": "Open"
+    },
+    {
+      "state": "0610",
+      "check": "Molder 8: overdue cue absent",
+      "pass": true,
+      "detail": "Awaiting acknowledgment"
+    },
+    {
+      "state": "0610",
+      "check": "Molder 8: both labels in starting viewport",
+      "pass": true
+    },
+    {
+      "state": "0610",
+      "check": "Molder 8 status \"Open\": font >= 14px (target 16)",
+      "pass": true,
+      "detail": "16px"
+    },
+    {
+      "state": "0610",
+      "check": "Molder 8 status \"Open\": contrast >= 7:1 (target 8:1)",
+      "pass": true,
+      "detail": "17.603:1"
+    },
+    {
+      "state": "0610",
+      "check": "Molder 8 status \"Open\": not clipped",
+      "pass": true
+    },
+    {
+      "state": "0610",
+      "check": "Molder 8 handover \"Awaiting acknowledgment\": font >= 14px (target 16)",
+      "pass": true,
+      "detail": "16px"
+    },
+    {
+      "state": "0610",
+      "check": "Molder 8 handover \"Awaiting acknowledgment\": contrast >= 7:1 (target 8:1)",
+      "pass": true,
+      "detail": "11.961:1"
+    },
+    {
+      "state": "0610",
+      "check": "Molder 8 handover \"Awaiting acknowledgment\": not clipped",
+      "pass": true
+    },
+    {
+      "state": "0610",
+      "check": "Molder 8: row opens repair",
+      "pass": true
+    },
+    {
+      "state": "0610",
+      "check": "Press 12: status text \"Locked out\"",
+      "pass": true,
+      "detail": "Locked out"
+    },
+    {
+      "state": "0610",
+      "check": "Press 12: overdue cue absent",
+      "pass": true,
+      "detail": "Awaiting acknowledgment"
+    },
+    {
+      "state": "0610",
+      "check": "Press 12: both labels in starting viewport",
+      "pass": true
+    },
+    {
+      "state": "0610",
+      "check": "Press 12 status \"Locked out\": font >= 14px (target 16)",
+      "pass": true,
+      "detail": "16px"
+    },
+    {
+      "state": "0610",
+      "check": "Press 12 status \"Locked out\": contrast >= 7:1 (target 8:1)",
+      "pass": true,
+      "detail": "17.603:1"
+    },
+    {
+      "state": "0610",
+      "check": "Press 12 status \"Locked out\": not clipped",
+      "pass": true
+    },
+    {
+      "state": "0610",
+      "check": "Press 12 handover \"Awaiting acknowledgment\": font >= 14px (target 16)",
+      "pass": true,
+      "detail": "16px"
+    },
+    {
+      "state": "0610",
+      "check": "Press 12 handover \"Awaiting acknowledgment\": contrast >= 7:1 (target 8:1)",
+      "pass": true,
+      "detail": "11.961:1"
+    },
+    {
+      "state": "0610",
+      "check": "Press 12 handover \"Awaiting acknowledgment\": not clipped",
+      "pass": true
+    },
+    {
+      "state": "0610",
+      "check": "Press 12: row opens repair",
+      "pass": true
+    },
+    {
+      "state": "0640",
+      "check": "no horizontal page scroll",
+      "pass": true,
+      "detail": "753/753"
+    },
+    {
+      "state": "0640",
+      "check": "viewport 768x1024 @1x",
+      "pass": true,
+      "detail": "768x1024@1"
+    },
+    {
+      "state": "0640",
+      "check": "Molder 8: status text \"Open\"",
+      "pass": true,
+      "detail": "Open"
+    },
+    {
+      "state": "0640",
+      "check": "Molder 8: overdue cue present",
+      "pass": true,
+      "detail": "Handover overdue"
+    },
+    {
+      "state": "0640",
+      "check": "Molder 8: both labels in starting viewport",
+      "pass": true
+    },
+    {
+      "state": "0640",
+      "check": "Molder 8 status \"Open\": font >= 14px (target 16)",
+      "pass": true,
+      "detail": "16px"
+    },
+    {
+      "state": "0640",
+      "check": "Molder 8 status \"Open\": contrast >= 7:1 (target 8:1)",
+      "pass": true,
+      "detail": "17.603:1"
+    },
+    {
+      "state": "0640",
+      "check": "Molder 8 status \"Open\": not clipped",
+      "pass": true
+    },
+    {
+      "state": "0640",
+      "check": "Molder 8 handover \"Handover overdue\": font >= 14px (target 16)",
+      "pass": true,
+      "detail": "16px"
+    },
+    {
+      "state": "0640",
+      "check": "Molder 8 handover \"Handover overdue\": contrast >= 7:1 (target 8:1)",
+      "pass": true,
+      "detail": "12.588:1"
+    },
+    {
+      "state": "0640",
+      "check": "Molder 8 handover \"Handover overdue\": not clipped",
+      "pass": true
+    },
+    {
+      "state": "0640",
+      "check": "Molder 8: row opens repair",
+      "pass": true
+    },
+    {
+      "state": "0640",
+      "check": "Press 12: status text \"Locked out\"",
+      "pass": true,
+      "detail": "Locked out"
+    },
+    {
+      "state": "0640",
+      "check": "Press 12: overdue cue present",
+      "pass": true,
+      "detail": "Handover overdue"
+    },
+    {
+      "state": "0640",
+      "check": "Press 12: both labels in starting viewport",
+      "pass": true
+    },
+    {
+      "state": "0640",
+      "check": "Press 12 status \"Locked out\": font >= 14px (target 16)",
+      "pass": true,
+      "detail": "16px"
+    },
+    {
+      "state": "0640",
+      "check": "Press 12 status \"Locked out\": contrast >= 7:1 (target 8:1)",
+      "pass": true,
+      "detail": "17.603:1"
+    },
+    {
+      "state": "0640",
+      "check": "Press 12 status \"Locked out\": not clipped",
+      "pass": true
+    },
+    {
+      "state": "0640",
+      "check": "Press 12 handover \"Handover overdue\": font >= 14px (target 16)",
+      "pass": true,
+      "detail": "16px"
+    },
+    {
+      "state": "0640",
+      "check": "Press 12 handover \"Handover overdue\": contrast >= 7:1 (target 8:1)",
+      "pass": true,
+      "detail": "12.588:1"
+    },
+    {
+      "state": "0640",
+      "check": "Press 12 handover \"Handover overdue\": not clipped",
+      "pass": true
+    },
+    {
+      "state": "0640",
+      "check": "Press 12: row opens repair",
+      "pass": true
+    },
+    {
+      "state": "0640",
+      "check": "Press 12 row opens full repair with next action",
+      "pass": true,
+      "detail": "Inspect pressure drop; electrical isolation still needed"
+    }
+  ],
+  "screenshots": [
+    "open-repairs-0610.png",
+    "open-repairs-0610-achromatopsia.png",
+    "open-repairs-0640.png",
+    "open-repairs-0640-achromatopsia.png",
+    "press12-opened-0640.png"
+  ],
+  "press12Opened": {
+    "heading": "Press 12 Red Fox",
+    "nextAction": "Inspect pressure drop; electrical isolation still needed",
+    "acknowledgeButton": true,
+    "releaseSection": true
+  },
+  "allScriptChecksPass": true
+}
