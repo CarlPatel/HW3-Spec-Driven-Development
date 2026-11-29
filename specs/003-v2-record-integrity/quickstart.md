@@ -16,8 +16,8 @@ mock apps. Reset/reload restores demo records; no push or deployment is performe
 4. F-03: Press 17, stop, advance +15 min, operator good part. Leave code/closeout
    pending. Simulate another stop: a new event runs, the first retains 15 min and
    appears in Pending closeout. Select/code/close it without hiding the active stop.
-5. F-04: Molder 8, advance from 06:10 to 06:40. As Maya, add a note. It stays Not
-   acknowledged. Acknowledge explicitly to clear it. Critical isolation changes
+5. F-04: Molder 8, advance from 06:10 to 06:40. As Maya, add a note. It stays "Handover
+   overdue". Acknowledge explicitly to clear it. Critical isolation changes
    invalidate the acknowledgment snapshot; a note alone does not.
 6. F-05: close a coded repair after good part. Start an unrelated stop before its
    qualifying full shift, code it differently, leave it stopped and advance beyond
