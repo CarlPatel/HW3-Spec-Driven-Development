@@ -18,9 +18,8 @@ all presentation.
   explicit. Post-implementation recheck: PASS.
 - **A4-CR-4**:
   - I Sprint scope: PASS. REQ-10 is in the authoritative 003 spec before any code changes.
-    *Note:* the constitution's wording "REQ-01 to REQ-09" and `docs/goal-model.md` do not yet
-    name REQ-10. T029 records REQ-10 in the goal model. A constitution PATCH amendment is left
-    for the user to decide (see Open decisions).
+    The constitution's scope wording is amended to include REQ-10 (v1.2.1), and T029 records
+    REQ-10 in `docs/goal-model.md`.
   - II Traceability: PARTIAL. REQ-10 links to goals G1.3.2, G1.3.5 and G2.1, and to change
     request A4-CR-4. No transcript line (T#-L#) exists for it, and this stays visible.
   - III Mock data: PASS (presentation only).
@@ -74,13 +73,11 @@ isolation are derived (FR-028 closing paragraph).
    - The row header uses `flex-wrap: wrap` so labels wrap instead of clipping. At 768 px the
      `max-width: 1100px` layout applies (aside 260 px). This is checked explicitly, including
      the Press 12 locked-out and overdue row.
-4. **Baseline for comparison (§6A shared setup).** Before any A4 code change, the current V2
-   `frontend/` is copied into `versions/v2-baseline/frontend/` with `checksums.json`.
-   `scripts/build.mjs` verifies those bytes, as it does for V1, and emits `dist/v2-baseline/`
-   next to `dist/v1/` and `dist/v2/` (the candidate). The comparison index links all three.
-   Baseline and candidate are then served by the same server and opened in the same browser,
-   viewport and zoom. (Git is used only to stage and commit, so the baseline is not
-   reconstructed from history.)
+4. **Baseline for comparison (§6A shared setup).** The V2 baseline is the `v2` branch, which
+   the group deploys separately. This repository adds no baseline copy, and `scripts/build.mjs`
+   and the comparison index are unchanged. (Checksums computed in this `core.autocrlf=true`
+   Windows checkout would not match a Linux CI checkout and would break the Pages build.)
+   Baseline values for AC-1–AC-3 come from the group's shared V2 baseline measurements.
 
 ## Verification design
 - **Unit (automated, `npm test`)**:
@@ -97,7 +94,8 @@ isolation are derived (FR-028 closing paragraph).
 - **Visual check (scripted Chromium, `scripts/a4-visual-check.mjs`)**:
   - Launch local headless Chrome over the DevTools Protocol, with no packages: 768 × 1024 CSS
     px, device scale factor 1, 100% zoom.
-  - Run for baseline and candidate in both fixture states. For each label, record the computed
+  - Run on the **candidate only**, in both fixture states. The evidence records that baseline
+    values come from the group's shared V2 baseline. For each label, record the computed
     text color, effective background, font size, contrast, and whether it is clipped
     (`scrollWidth > clientWidth`). Also record page horizontal overflow.
   - Take screenshots normally and under `Emulation.setEmulatedVisionDeficiency('achromatopsia')`.
@@ -107,20 +105,23 @@ isolation are derived (FR-028 closing paragraph).
 - **AC-3 (human)**: prepare the protocol, view set, randomized trial-order sheet and recording
   template. The timed tablet walkthrough with two participants wearing tinted glasses cannot be
   run by the agent. It stays **outstanding** and is not marked satisfied.
-- **Regression**: all existing domain tests pass. `npm run build` verifies the V1 and
-  V2-baseline checksums. US5-4 confirms the handover and release workflow is reachable and
-  unchanged.
+- **Regression**: all existing domain tests pass. US5-4 confirms the handover and release
+  workflow is reachable and unchanged. `npm run build` is run and its result is reported
+  as-is. On this Windows checkout it fails with "Frozen V1 changed: index.html", because
+  autocrlf converted `versions/v1` to CRLF. That is an environment issue, not a defect. Nothing
+  under `versions/v1` and no checksum logic is changed. Instead, the V1 files are checked
+  against `versions/v1/checksums.json` after normalizing CRLF to LF in memory only.
 
 ## Structure
 `frontend/domain.js`, `frontend/app.js`, `frontend/styles.css`; `tests/domain.test.js`,
-`tests/contrast.test.js`; `scripts/build.mjs`, `scripts/a4-visual-check.mjs`;
-`versions/v2-baseline/`; `docs/a4-evidence/`. `versions/v1/` stays frozen. The root
+`tests/contrast.test.js`; `scripts/a4-visual-check.mjs`; `docs/a4-evidence/`.
+`versions/v1/`, `scripts/build.mjs` and the comparison index are unchanged. The root
 `traceability.md` is user-supplied and stays immutable. A4 traceability goes in
 `docs/traceability-v2.md` and `docs/v2-change-map.md`.
 
-## Open decisions (user)
-- Whether to amend the constitution's "REQ-01 to REQ-09" wording to include REQ-10 (PATCH).
-- Whether the frozen baseline should be named `v2-baseline` (as planned) or something else.
+## Decisions (user, 2026-11-29)
+- The constitution's scope wording is amended to include REQ-10 (PATCH 1.2.0 → 1.2.1).
+- No in-repo baseline. The comparison baseline is the separately deployed `v2` branch.
 
 ## Workflow provenance
 Spec Kit artifact format, in the order spec → plan → tasks → implement. These artifacts were

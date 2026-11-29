@@ -31,9 +31,9 @@ a browser · `[human]` needs participants and cannot be done by the agent.
 - [X] T014 Revise spec.md for A4-CR-4: REQ-10, FR-028, FR-010/011/017, SC-005/008, US3-4/6, US5, §6A AC-1–AC-3.
 - [X] T015 Revise plan.md and tasks.md; fix the quickstart.md overdue label that now contradicts FR-017.
 
-### Baseline for comparison (§6A shared setup) — do first
-- [ ] T016 Copy the current V2 `frontend/` to `versions/v2-baseline/frontend/` and add `checksums.json`, before any A4 code change.
-- [ ] T017 Extend `scripts/build.mjs` to verify the V2-baseline checksums and emit `dist/v2-baseline/`. Link V1, V2 baseline and the candidate from the comparison index (`dist/v2/` stays the candidate).
+### Baseline for comparison (§6A shared setup)
+- ~~T016~~ **DROPPED (user, 2026-11-29)**: no `versions/v2-baseline`. The baseline is the separately deployed `v2` branch.
+- ~~T017~~ **DROPPED (user, 2026-11-29)**: `scripts/build.mjs` and the comparison index stay unchanged (autocrlf checksums would break the Linux Pages build).
 
 ### US5 — At-a-glance status in Open repairs (REQ-10)
 - [ ] T018 [US5] In frontend/domain.js, change the overdue `handover().label` to "Handover overdue" (FR-017). Export `repairStatus(e)` (moved unchanged from app.js) for FR-010/011/028.
@@ -44,17 +44,18 @@ a browser · `[human]` needs participants and cannot be done by the agent.
 
 ### Verification
 - [ ] T023 [P] Add tests/contrast.test.js: compute WCAG ratios for every label token against every row background in styles.css. Fail below 7:1 and print any pair below 8:1.
-- [ ] T024 Add scripts/a4-visual-check.mjs: headless local Chrome over the DevTools Protocol (Node built-in WebSocket, no packages) at **768 × 1024**, scale factor 1, 100% zoom. Run on baseline and candidate in both fixture states (06:10, 06:40). Record each label's computed color, effective background, font size, contrast and clipping, plus page horizontal overflow. Capture normal and achromatopsia screenshots into docs/a4-evidence/.
+- [ ] T024 Add scripts/a4-visual-check.mjs: headless local Chrome over the DevTools Protocol (Node built-in WebSocket, no packages) at **768 × 1024**, scale factor 1, 100% zoom. Run on the **candidate only**, in both fixture states (06:10, 06:40), and record that baseline values come from the group's shared V2 baseline. Record each label's computed color, effective background, font size, contrast and clipping, plus page horizontal overflow. Capture normal and achromatopsia screenshots into docs/a4-evidence/.
 - [ ] T025 [manual] **AC-1** at 768 × 1024 in Chromium DevTools on baseline and candidate, both fixture states. Record computed text and effective background colors and unrounded WCAG ratios for Open, Locked out and Handover overdue in docs/a4-evidence/ac1-contrast.md. Cross-check against T024 and compare with 8:1 (target) and 7:1 (minimum).
 - [ ] T026 [manual] **AC-2** at 768 × 1024 in Chromium DevTools on baseline and candidate, both fixture states. Record computed font sizes against 16/14 px. Under grayscale or achromatopsia emulation, confirm text identifies Open or Locked out and a separate "Handover overdue" cue. Confirm no clipping or horizontal scroll, including on the Press 12 locked-out and overdue row, and that each row still opens its repair. Record in docs/a4-evidence/ac2-legibility.md.
 - [ ] T027 [human] **AC-3**: prepare the protocol, six full-size list views per version, a randomized and version-alternated trial sheet for two participants, and a recording template in docs/a4-evidence/ac3-walkthrough.md. Running the trials on a physical tablet with tinted glasses is **outstanding** and not marked satisfied.
-- [ ] T028 Regression: `npm test` and `npm run build`, with V1 and V2-baseline checksums intact. Confirm US5-4 (tap Press 12, the full repair and next action open, handover and release unchanged) and US1–US4 behavior.
+- [ ] T028 Regression: run `npm test`. Run `npm run build` and report its result as-is; on this Windows autocrlf checkout it is expected to fail with "Frozen V1 changed", an environment issue. Do not edit versions/v1, its checksums.json or the checksum logic. Verify the V1 files against checksums.json with CRLF→LF normalization in memory only. Confirm US5-4 (tap Press 12, the full repair and next action open, handover and release unchanged) and US1–US4 behavior.
 
 ### Documentation and traceability
 - [ ] T029 [P] Record REQ-10 (goals G1.3.2, G1.3.5, G2.1; evidence A4-CR-4; no transcript line) in docs/goal-model.md, docs/traceability-v2.md and docs/v2-change-map.md. Leave the root traceability.md and the historical V2 browser evidence untouched.
-- [ ] T030 [P] Update README.md (V2 behavior and version list) and quickstart.md with the A4-CR-4 walkthrough, the baseline URL, and the scripted and manual check commands.
+- [ ] T030 [P] Update README.md (V2 behavior) and quickstart.md with the A4-CR-4 walkthrough, a note that the baseline is the `v2` branch, and the scripted and manual check commands.
+- [X] T031 [P] Amend .specify/memory/constitution.md (PATCH 1.2.0 → 1.2.1, dated note) so Principle I's scope wording includes REQ-10.
 
 ## Dependencies
-T016 → T017 → (T018 → T019, T020 → T021 → T022) → (T023, T024) → T025, T026 → T027 → T028 → T029, T030.
+(T018 → T019, T020 → T021 → T022) → (T023, T024) → T025, T026 → T027 → T028 → T029, T030, T031.
 T023 can start once T021's tokens exist. T027 depends on the finished candidate. One agent executes;
 `[P]` tasks touch different files.
