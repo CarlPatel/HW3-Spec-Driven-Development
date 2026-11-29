@@ -1,0 +1,301 @@
+{
+  "label": "baseline",
+  "url": "http://127.0.0.1:4191/v2/",
+  "chrome": "Chrome/158.0.8127.37",
+  "viewport": "768x1024 @1x",
+  "states": {
+    "0610": {
+      "clock": "Nov 15, 06:10 AM",
+      "tab": "Open repairs",
+      "docScrollWidth": 768,
+      "viewport": {
+        "w": 768,
+        "h": 1024
+      },
+      "horizontalOverflow": false,
+      "navs": [
+        {
+          "sel": "nav",
+          "scrollWidth": 215,
+          "clientWidth": 215
+        },
+        {
+          "sel": "aside",
+          "scrollWidth": 259,
+          "clientWidth": 259
+        }
+      ],
+      "rows": [
+        {
+          "name": "Press 12",
+          "selected": false,
+          "overdueClass": false,
+          "nickLine": "Red Fox · Line A",
+          "nextAction": "Inspect pressure drop; electrical isolation still needed",
+          "nextActionPx": 11,
+          "shiftLine": "Night · Teo Salinas",
+          "status": {
+            "text": "Locked out",
+            "fontSizePx": 9,
+            "color": "#89601d",
+            "background": "#fbefd1",
+            "contrast": 4.892483059097411,
+            "clipped": false,
+            "insideRow": true,
+            "bottom": 527.3125,
+            "inViewport": true
+          },
+          "handover": {
+            "text": "Awaiting acknowledgment",
+            "fontSizePx": 9,
+            "color": "#526853",
+            "background": "#edf1eb",
+            "contrast": 5.307077401713126,
+            "clipped": false,
+            "insideRow": true,
+            "bottom": 631,
+            "inViewport": true
+          },
+          "separateElements": true
+        },
+        {
+          "name": "Molder 8",
+          "selected": true,
+          "overdueClass": false,
+          "nickLine": "Molder 8 · Line B",
+          "nextAction": "Pressure test before restart",
+          "nextActionPx": 11,
+          "shiftLine": "Night · Teo Salinas",
+          "status": {
+            "text": "Open",
+            "fontSizePx": 9,
+            "color": "#89601d",
+            "background": "#fbefd1",
+            "contrast": 4.892483059097411,
+            "clipped": false,
+            "insideRow": true,
+            "bottom": 702.5,
+            "inViewport": true
+          },
+          "handover": {
+            "text": "Awaiting acknowledgment",
+            "fontSizePx": 9,
+            "color": "#526853",
+            "background": "#edf1eb",
+            "contrast": 5.307077401713126,
+            "clipped": false,
+            "insideRow": true,
+            "bottom": 788.59375,
+            "inViewport": true
+          },
+          "separateElements": true
+        }
+      ],
+      "screenshot": "baseline-0610.png",
+      "grayscaleScreenshot": "baseline-0610-achromatopsia.png"
+    },
+    "0640": {
+      "clock": "Nov 15, 06:40 AM",
+      "tab": "Open repairs",
+      "docScrollWidth": 768,
+      "viewport": {
+        "w": 768,
+        "h": 1024
+      },
+      "horizontalOverflow": false,
+      "navs": [
+        {
+          "sel": "nav",
+          "scrollWidth": 215,
+          "clientWidth": 215
+        },
+        {
+          "sel": "aside",
+          "scrollWidth": 259,
+          "clientWidth": 259
+        }
+      ],
+      "rows": [
+        {
+          "name": "Press 12",
+          "selected": false,
+          "overdueClass": true,
+          "nickLine": "Red Fox · Line A",
+          "nextAction": "Inspect pressure drop; electrical isolation still needed",
+          "nextActionPx": 11,
+          "shiftLine": "Night · Teo Salinas",
+          "status": {
+            "text": "Locked out",
+            "fontSizePx": 9,
+            "color": "#89601d",
+            "background": "#fbefd1",
+            "contrast": 4.892483059097411,
+            "clipped": false,
+            "insideRow": true,
+            "bottom": 527.3125,
+            "inViewport": true
+          },
+          "handover": {
+            "text": "Not acknowledged",
+            "fontSizePx": 9,
+            "color": "#994321",
+            "background": "#f8e3d7",
+            "contrast": 5.3345927875912516,
+            "clipped": false,
+            "insideRow": true,
+            "bottom": 631,
+            "inViewport": true
+          },
+          "separateElements": true
+        },
+        {
+          "name": "Molder 8",
+          "selected": true,
+          "overdueClass": true,
+          "nickLine": "Molder 8 · Line B",
+          "nextAction": "Pressure test before restart",
+          "nextActionPx": 11,
+          "shiftLine": "Night · Teo Salinas",
+          "status": {
+            "text": "Open",
+            "fontSizePx": 9,
+            "color": "#89601d",
+            "background": "#fbefd1",
+            "contrast": 4.892483059097411,
+            "clipped": false,
+            "insideRow": true,
+            "bottom": 702.5,
+            "inViewport": true
+          },
+          "handover": {
+            "text": "Not acknowledged",
+            "fontSizePx": 9,
+            "color": "#994321",
+            "background": "#f8e3d7",
+            "contrast": 5.3345927875912516,
+            "clipped": false,
+            "insideRow": true,
+            "bottom": 788.59375,
+            "inViewport": true
+          },
+          "separateElements": true
+        }
+      ],
+      "screenshot": "baseline-0640.png",
+      "grayscaleScreenshot": "baseline-0640-achromatopsia.png"
+    }
+  },
+  "spot": {
+    "navigation": [
+      {
+        "row": "Molder 8",
+        "heading": "Molder 8"
+      },
+      {
+        "row": "Press 12",
+        "heading": "Press 12"
+      }
+    ],
+    "press12Detail": {
+      "heading": "Press 12",
+      "headingBadge": "Locked out",
+      "handoverCardBadge": "Not acknowledged",
+      "ackButton": true
+    },
+    "molder8Ack": {
+      "notice": "Record updated.",
+      "error": false,
+      "handoverCardBadge": "Acknowledged",
+      "ackText": "Acknowledged by Maya Chen · Nov 15, 06:40 AM. Locks: none"
+    },
+    "afterAck": {
+      "clock": "Nov 15, 06:40 AM",
+      "tab": "Open repairs",
+      "docScrollWidth": 768,
+      "viewport": {
+        "w": 768,
+        "h": 1024
+      },
+      "horizontalOverflow": false,
+      "navs": [
+        {
+          "sel": "nav",
+          "scrollWidth": 215,
+          "clientWidth": 215
+        },
+        {
+          "sel": "aside",
+          "scrollWidth": 259,
+          "clientWidth": 259
+        }
+      ],
+      "rows": [
+        {
+          "name": "Press 12",
+          "selected": false,
+          "overdueClass": true,
+          "nickLine": "Red Fox · Line A",
+          "nextAction": "Inspect pressure drop; electrical isolation still needed",
+          "nextActionPx": 11,
+          "shiftLine": "Night · Teo Salinas",
+          "status": {
+            "text": "Locked out",
+            "fontSizePx": 9,
+            "color": "#89601d",
+            "background": "#fbefd1",
+            "contrast": 4.892483059097411,
+            "clipped": false,
+            "insideRow": true,
+            "bottom": 527.3125,
+            "inViewport": true
+          },
+          "handover": {
+            "text": "Not acknowledged",
+            "fontSizePx": 9,
+            "color": "#994321",
+            "background": "#f8e3d7",
+            "contrast": 5.3345927875912516,
+            "clipped": false,
+            "insideRow": true,
+            "bottom": 631,
+            "inViewport": true
+          },
+          "separateElements": true
+        },
+        {
+          "name": "Molder 8",
+          "selected": true,
+          "overdueClass": false,
+          "nickLine": "Molder 8 · Line B",
+          "nextAction": "Pressure test before restart",
+          "nextActionPx": 11,
+          "shiftLine": "Night · Teo Salinas",
+          "status": {
+            "text": "Open",
+            "fontSizePx": 9,
+            "color": "#89601d",
+            "background": "#fbefd1",
+            "contrast": 4.892483059097411,
+            "clipped": false,
+            "insideRow": true,
+            "bottom": 702.5,
+            "inViewport": true
+          },
+          "handover": {
+            "text": "Acknowledged",
+            "fontSizePx": 9,
+            "color": "#526853",
+            "background": "#edf1eb",
+            "contrast": 5.307077401713126,
+            "clipped": false,
+            "insideRow": true,
+            "bottom": 788.59375,
+            "inViewport": true
+          },
+          "separateElements": true
+        }
+      ]
+    },
+    "afterAckScreenshot": "baseline-0640-after-molder8-ack.png"
+  }
+}
