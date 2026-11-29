@@ -6,6 +6,8 @@
 
 **Consolidated**: 2026-11-29 (A4 living-spec maintenance, Phase 1: consolidation only, with no behavior change).
 
+**Revised**: 2026-11-29 for change request **A4-CR-4** (at-a-glance status legibility in Open repairs; §6A, REQ-10, FR-028). Affected rules were rewritten in place, and their previous wording is recorded only in the register in §12.
+
 **Lineage**: `001-maintenance-event-logging` (V1 draft, 2026-11-15) → superseded by
 `002-maintenance-reliability-safety` (V1, 2026-11-15, baseline `bef8e6c`) → conflicting parts
 superseded by `003-v2-record-integrity` (V2, 2026-11-18, findings F-01–F-05). The 001 and 002
@@ -26,7 +28,8 @@ Each rule carries an origin tag so that its history can be traced:
 | `[002]` | Introduced or reworded in 002 and still in force unchanged. |
 | `[002→003 F-0x]` | Introduced in 002 and revised by 003. The text shown is the current combined rule. |
 | `[003 F-0x]` | Introduced in 003. |
-| ~~struck text~~ **REMOVED** | Superseded. Kept visible so the change is not lost (Constitution VI). See §12 for the full register. |
+| `[A4-CR-4]` | Introduced or rewritten by change request A4-CR-4. The text shown is the only current statement of that rule. |
+| ~~struck text~~ **REMOVED** | Superseded during the 001→002→003 consolidation. Kept visible so the change is not lost (Constitution VI). See §12 for the full register. |
 
 Where 003 extended a 002 FR without restating it, the 002 sentence stays and a
 **"V2 revision"** note points to the FR in 003 that now governs. The FR-021–FR-027 texts are
@@ -105,6 +108,12 @@ the evidence is incomplete.
 
 The user approved all five findings on 2026-11-18. They are **team-approved prototype
 assumptions, not stakeholder-confirmed operating or safety policy** (see §9).
+
+### A4 change requests `[A4-CR-4]`
+
+| Change request | Stakeholder | Revised requirements | Goals | Evidence |
+|---|---|---|---|---|
+| A4-CR-4 | Teo Salinas (night-shift technician) | New REQ-10 / FR-028; FR-010, FR-011, FR-017; SC-005; new SC-008; US3-4, US3-6; new US5 | G1.3.2, G1.3.5, G2.1 (quality: G4) | Change request A4-CR-4 (§6A). No transcript line was supplied for it. |
 
 ---
 
@@ -189,9 +198,9 @@ technician, open the machine, read the summary and acknowledge.
 1. **(REQ-04)** `[002]` **Given** an open event on Molder 8, **When** Teo adds "Temporary seal installed" as temporary repair and "Pressure test" as next action with a photo, **Then** the entry shows "Teo, <time>, Night", the photo and the next action.
 2. **(REQ-04, G4.1)** `[001]` **Given** an open event, **When** a technician saves an entry with only a photo, **Then** it is saved. **When** they save an entry with no text and no photo, **Then** it is not saved.
 3. **(REQ-05)** `[001]` **Given** Molder 8 has an open repair logged on Night shift, **When** the day technician opens Molder 8, **Then** the top of the view shows status "Open", next action "Pressure test", who worked on it and tests done, followed by the full timeline.
-4. **(REQ-05)** `[002]` **Given** open repairs on Molder 8 (Night) and Press 12 (Swing), **When** any user opens the open-repairs list, **Then** each shows machine, shift of last entry, last technician, next action and acknowledgment state. *(001 said "Press 12 (day)" and had no acknowledgment state; see R-06.)*
+4. **(REQ-05, REQ-10)** `[A4-CR-4]` **Given** open repairs on Molder 8 (Night) and Press 12 (Swing), **When** any user opens the Open repairs list, **Then** each row shows machine, repair status, shift of last entry, last technician, next action and acknowledgment state, presented as FR-028 requires.
 5. **(REQ-07)** `[002]` **Given** Molder 8's last entry is from Night shift, **When** the Day technician taps "Acknowledge handover" at 06:10, **Then** the record shows their name and 06:10, and the list shows "Acknowledged".
-6. **(REQ-07)** `[002]` **Given** Day shift starts at 06:00 and Molder 8 is not acknowledged, **When** the demo clock reads 06:29, then 06:30, **Then** at 06:29 it shows "Awaiting acknowledgment" and at 06:30 "Not acknowledged" (highlighted).
+6. **(REQ-07, FR-017)** `[A4-CR-4]` **Given** Day shift starts at 06:00 and Molder 8 is not acknowledged, **When** the demo clock reads 06:29, then 06:30, **Then** at 06:29 it shows "Awaiting acknowledgment" and at 06:30 the overdue handover cue "Handover overdue".
 7. **(REQ-07, FR-025)** `[003 F-04]` **Given** a handover that became overdue at 06:30, **When** a current-shift technician adds a note, **Then** it stays overdue with zero acknowledgments. An explicit acknowledgment clears it, and the next shift owes its own acknowledgment. A changed isolation snapshot requires a fresh acknowledgment.
 
 ---
@@ -218,6 +227,29 @@ Day shift with no new stop (verified). Repeat with a second Hydraulic stop (reop
 
 ---
 
+### User Story 5 - Read each press's repair and handover status at a glance (Priority: P2) `[A4-CR-4]`
+
+On night shift, wearing tinted safety glasses, a technician scans Open repairs on the shared
+tablet. Without opening a repair, leaning in or relying on color, they can tell a locked-out press
+from one that is just open, and see whether its handover is overdue. A locked-out press with an
+overdue handover shows both facts on the same row.
+
+**Why this priority**: A technician who misreads a status can walk to the wrong machine first or
+misjudge whether a press is under lockout (A4-CR-4). The story builds on the list in Story 3 and
+on the lockout state in Story 2.
+
+**Independent Test**: Use the shared fixture in §6A. Inspect Open repairs at 06:10 and at 06:40
+in grayscale at 768 × 1024, then tap Press 12.
+
+**Acceptance Scenarios** (fixture and measurement method in §6A):
+
+1. **(REQ-10)** **Given** a fresh session with the seeded records at 06:10, **When** the technician selects Open repairs, **Then** the Molder 8 row reads "Open" and the Press 12 row reads "Locked out", each with an acknowledgment-state label that is not the overdue cue.
+2. **(REQ-10, FR-017)** **Given** the same session advanced 15 minutes twice to 06:40, **When** the technician looks at Open repairs, **Then** Molder 8 reads "Open" with "Handover overdue", and Press 12 reads "Locked out" with "Handover overdue" on the same row. Neither repair status has changed.
+3. **(REQ-10)** **Given** the 06:40 state at 768 × 1024 with grayscale or achromatopsia emulation, **When** each row is inspected, **Then** text alone identifies each repair status and each overdue cue, and every label is at least 14 CSS px, reaches at least 7:1 contrast, and is neither clipped nor causing horizontal scrolling (AC-1, AC-2).
+4. **(REQ-10, REQ-05)** **Given** the 06:40 state, **When** the technician taps the Press 12 row, **Then** the full repair opens with its next action, and the handover and release workflow is unchanged.
+
+---
+
 ### Regression scenario `[003]`
 
 R. No-field manual and sensor opening, reason-list closure, note- or photo-only input, role
@@ -236,6 +268,8 @@ restrictions, history, automatic stamps and the unresolved C-2 all remain preser
 - A press may stay locked out across a shift change. Handover is allowed only if every applicable source has a record and every recorded lock has verification evidence. Removal and release are not required for handover (US2-8, US2-9, US2-11, FR-022). `[002→003 F-01]`
 - An entry with neither text nor photo is not saved (US3-2). `[001]`
 - Adding a note never clears a handover obligation (US3-7, FR-025). `[003 F-04]`
+- A press that is both locked out and overdue shows "Locked out" and "Handover overdue" together on one row. Neither label hides, replaces or truncates the other, and wrapping onto further lines is allowed (US5-2, FR-028). `[A4-CR-4]`
+- A machine whose only unclosed record is awaiting closeout still appears in Open repairs with status "Awaiting closeout", and with "Handover overdue" when that record's acknowledgment is overdue (FR-011, FR-017). `[A4-CR-4]`
 - A machine without sensors shows no sensor-fault or missing-data indication (US1-2, FR-002). `[001]` *(001 also said "no sensor data area"; see A-3 in §13.)*
 - A first good part exactly at a shift boundary (e.g. 06:00) belongs to the shift that starts then. Verification can complete when that full Day shift ends at 14:00 (FR-018, FR-026). `[002]`
 - A new stop with a different reason code does not reopen a repair (US4-4), but it interrupts operating evidence (FR-026). `[002→003 F-05]`
@@ -259,9 +293,11 @@ restrictions, history, automatic stamps and the unresolved C-2 all remain preser
 | REQ-07 | Explicit per-shift handover acknowledgment | G1.3.5 | FR-016 – FR-017, FR-025 |
 | REQ-08 | Fix verified on recorded operating evidence, or reopened | G1.9 | FR-018 – FR-019, FR-024, FR-026 – FR-027 |
 | REQ-09 | Incomplete lockout blocks close, release and handover | G3.4 | FR-020 – FR-022 |
+| REQ-10 | Repair and overdue-handover status legible at a glance in Open repairs (§6A) | G1.3.2, G1.3.5, G2.1 (quality: G4) | FR-010, FR-011, FR-017, FR-028 |
 
 REQ-01 to REQ-06 keep the IDs used in spec 001. REQ-07 to REQ-09 were added in 002. FR-021 to
-FR-027 were added in 003. No REQ or FR number has been reused or removed.
+FR-027 were added in 003. REQ-10 and FR-028 were added by A4-CR-4. No REQ or FR number has been
+reused or removed.
 
 ### Functional Requirements
 
@@ -290,8 +326,8 @@ FR-027 were added in 003. No REQ or FR number has been reused or removed.
 
 #### REQ-05: Open-repair view and list
 
-- **FR-010 (REQ-05)** `[002]`: The machine view MUST show, above the full timeline: status (Open / Locked out / Handled), latest next action, technicians involved, tests recorded, acknowledgment state and verification state. *(001 had no acknowledgment or verification state. On the status set, see A-4 in §13.)*
-- **FR-011 (REQ-05)** `[002]`: The system MUST list all open repairs with machine, shift of latest entry, latest technician, next action and acknowledgment state. *(001 had no acknowledgment state.)*
+- **FR-010 (REQ-05, REQ-10)** `[A4-CR-4]`: The machine view MUST show, above the full timeline: repair status (Open / Locked out / Awaiting closeout / Handled), latest next action, technicians involved, tests recorded, acknowledgment state and verification state. Repair status and acknowledgment state use the same vocabulary as the Open repairs list (FR-028, FR-017).
+- **FR-011 (REQ-05, REQ-10)** `[A4-CR-4]`: The system MUST provide an Open repairs list with one row for every machine that has any unclosed record. A row represents the machine's active stop if it has one (FR-024), and otherwise its newest record awaiting closeout. Records awaiting closeout that owe acknowledgment therefore still appear. Older records behind an active stop are reached through that machine's Pending closeout section. Each row MUST show machine, repair status, shift of latest entry, latest technician, next action and acknowledgment state, presented per FR-028. Selecting a row MUST open that repair.
 
 #### REQ-06: Lockout and release
 
@@ -304,7 +340,7 @@ FR-027 were added in 003. No REQ or FR number has been reused or removed.
 #### REQ-07: Handover acknowledgment
 
 - **FR-016 (REQ-07)** `[002→003 F-04]`: ~~When an open event's latest entry or lock is from a previous shift,~~ **REMOVED in 003 (R-11)**. Eligibility is now governed by FR-025 (the event predates the current dated shift start). A Technician or Shift Supervisor of the current shift MUST be able to acknowledge the handover with one action. Name and time are stamped, and any locks still applied are listed with their appliers.
-- **FR-017 (REQ-07)** `[002]`: An open event not acknowledged within 30 minutes of the start of the current shift MUST be shown "Not acknowledged" and highlighted in the open-repairs list. *(Restated as "overdue exactly 30 minutes in" by FR-025.)*
+- **FR-017 (REQ-07, REQ-10)** `[A4-CR-4]`: An unclosed event that owes acknowledgment (FR-025) and is not acknowledged by exactly 30 minutes after the current shift start has an overdue handover. Wherever its acknowledgment state is shown (Open repairs list, machine-view handover section, Pending closeout records), that state MUST be shown as the text cue "Handover overdue". The cue MUST be distinguishable from the other acknowledgment states (Current shift, Awaiting acknowledgment, Reacknowledgment required, Acknowledged) by its text, not by hue alone. In the Open repairs list it MUST also meet FR-028.
 - **FR-025 (REQ-07)** `[003 F-04]`: Each unclosed event that predates the current dated shift start owes explicit acknowledgment for that shift, overdue exactly 30 minutes in. Notes, removal, verification and reason edits never clear that obligation. Current shift technician/supervisor may acknowledge; operator may not. New/changed critical isolation information after acknowledgment requires reacknowledgment, while the earlier acknowledgment snapshot remains. Critical information means lock apply, verification/removal, or source applicability decision. Notes do not invalidate it.
 
 #### REQ-08: Verification
@@ -318,6 +354,17 @@ FR-027 were added in 003. No REQ or FR number has been reused or removed.
 
 - **FR-020 (REQ-09, G3.4)** `[002→003 F-01]`: If a lock was applied on an event: (a) the event MUST NOT be closed unless every lock is removed and release is authorized; (b) the handover MUST NOT be acknowledged while any applied lock lacks zero-energy confirmation. Missing items MUST be listed. **V2 revision**: (a) and (b) both extend to the evidence and applicability rules of FR-021 and FR-022.
 - **FR-022 (REQ-06/09)** `[003 F-01]`: Release and closure must enumerate missing applicable source records and every recorded lock's missing zero-energy verification, verifier identity/time, applier/time, remover/time or invalid chronology, even after removal. Each recorded cycle requires its own evidence. Handover permits verified active locks, but requires applicable source records and verification evidence; it does not require removal or release. Removal may be recorded without verification to preserve what actually happened, but must not erase that omission. No retrospective verification or silent correction is supported: a removed unverified lock remains an incomplete record that blocks release/closeout.
+
+#### REQ-10: At-a-glance status in Open repairs
+
+- **FR-028 (REQ-10)** `[A4-CR-4]`: Each Open repairs row MUST communicate two states independently, as two separate text labels on the same row: (a) the repair status, which is "Open", "Locked out" (any lock still applied) or "Awaiting closeout" (first good part recorded, record not closed); and (b) the acknowledgment state, including the overdue cue "Handover overdue" (FR-017) when due. On the reference setup in §6A (Chromium, 100% zoom, 768 × 1024 CSS px portrait):
+  1. Each label MUST identify its state by text alone. Hue MAY reinforce a state but MUST NOT be the only way to tell "Open" from "Locked out", or an overdue handover from one that is not overdue.
+  2. Each label's text MUST be at least 14 CSS px (target 16 CSS px).
+  3. Each label MUST reach a WCAG contrast ratio of at least 7:1 against its effective background, using the lowest ratio where the background varies (target 8:1).
+  4. Both labels MUST be fully visible together, including on a row that is both locked out and overdue, with no clipping, truncation or horizontal page scrolling. Wrapping is allowed.
+  5. The row MUST keep machine, shift of latest entry, latest technician and readable next-action text, and selecting the row MUST still open the repair.
+
+  The change is presentation only. Status meanings, the 30-minute overdue deadline (FR-025), handover and release rules (FR-014 – FR-016, FR-020 – FR-022) and isolation safeguards are unchanged. Acceptance is measured by AC-1 – AC-3 in §6A.
 
 ### Key Entities `[002 + 003 data model]`
 
@@ -349,6 +396,7 @@ FR-027 were added in 003. No REQ or FR number has been reused or removed.
 - REQ-05 depends on REQ-04. REQ-07 depends on REQ-05 (the incoming technician acknowledges what the view shows).
 - REQ-03 depends on REQ-02. REQ-02 depends on REQ-06 when locks are applied (a locked-out press cannot produce a good part).
 - REQ-08 depends on REQ-03 (it compares reason codes of closed events). `[003]` REQ-08 also depends on REQ-01/02 interval data (FR-024), because operating evidence is computed from stop and good-part intervals.
+- `[A4-CR-4]` REQ-10 depends on REQ-05 (the list it presents), REQ-06 (the "Locked out" status) and REQ-07 (the overdue handover state). It changes how those states are shown, not how they are derived.
 
 **Conflicts** (no conflicting goal is deleted; each stays in the goal model)
 
@@ -378,14 +426,61 @@ model and are not decided in this sprint. `[002]`
 - **SC-002 (REQ-02)** `[001]`: In 100% of demo scenarios, displayed downtime equals the whole minutes between stop and first good part.
 - **SC-003 (REQ-03)** `[001]`: 100% of closed events have reason code, stop time and first-good-part time. Angela's one-year target is ≥ 95% (T2-L77); the prototype enforces it for every closure.
 - **SC-004 (REQ-04)** `[001]`: A technician adds a repair entry with a next action in under 30 seconds, typing no more than one short line. *(Human check outstanding.)*
-- **SC-005 (REQ-05, REQ-07)** `[002]`: An incoming technician who did not do the work states the next action and who last worked on the repair within 30 seconds of opening the machine, without asking anyone, and acknowledges with one tap. *(Human check outstanding.)*
+- **SC-005 (REQ-05, REQ-07)** `[A4-CR-4]`: After opening the machine, an incoming technician who did not do the work states the next action and who last worked on the repair within 30 seconds, without asking anyone, and acknowledges with one tap. Recognizing the repair status and overdue-handover status from the Open repairs list, before opening anything, is measured by SC-008 (AC-3). *(Human check outstanding.)*
 - **SC-006 (REQ-06, REQ-09)** `[002]`: 0 events can be confirmed producing or closed while a lock is applied or release is unauthorized, and 0 handovers are acknowledged with an unverified lock. *(001 said "0 machines" and did not cover handover; see R-07.)*
 - **SC-007 (REQ-08)** `[002]`: In the demo data, every closed event ends in exactly one verification state. *(002 named the states Awaiting verification, Verified and Reopened. Under FR-027, "Awaiting verification" now covers the Awaiting closeout, Awaiting evidence and No-matching-recurrence labels; see A-2 in §13.)*
+- **SC-008 (REQ-10)** `[A4-CR-4]`: Open repairs meets at least the **Minimum acceptable** level of each of AC-1, AC-2 and AC-3 in §6A, on both fixture states. The **Target** levels are the design goal. *(Manual and human checks outstanding.)*
+
+## 6A. Quality requirement for change request A4-CR-4 `[A4-CR-4]`
+
+**Change request — Teo Salinas, night-shift technician**
+
+> On nights, with my tinted safety glasses on, the status badges and the overdue highlight on the open repairs list blur together. I have to lean right into the tablet to tell a locked-out press from one that's just open.
+
+**Stated reason:** A technician who misreads a press's status at a glance can walk to the wrong machine first or misjudge whether a press is under lockout.
+
+### Requirement (REQ-10)
+
+When a technician scans **Open repairs** on the shared tablet under representative night-shift conditions, the list shall communicate each press's current repair status and overdue handover status independently, without requiring the technician to open a repair, move closer to the screen, or rely on hue. A locked-out press with an overdue handover shall communicate both states on the same row. The list shall preserve the existing repair information, navigation, handover rules, and isolation safeguards.
+
+FR-028 is the functional statement of this requirement. FR-010, FR-011 and FR-017 carry the
+shared status vocabulary.
+
+### Shared test setup
+
+- Load a fresh V2 or candidate session, keep the seeded records, and select **Open repairs**. At the default demo time (06:10), Molder 8 is **Open** and Press 12 is **Locked out**, with neither overdue. Advance 15 minutes twice to 06:40. Both records should now be overdue, with their repair statuses unchanged. Treat this as a repeatable simulator fixture for a shift handover.
+- For visual inspection use Chromium, 100% page zoom, and a 768 × 1024 CSS-pixel portrait viewport. Use the same browser, viewport, zoom, and fixture on both versions. Load the page before testing and use the built-in records without network throttling. For AC-3 use the same physical tablet, habitual glasses, brightness, ambient lighting, and viewing distance for both versions.
+
+### AC-1 — Label contrast
+
+- **What is measured:** Text-to-background contrast for Open, Locked out, and the indicator that means handover is overdue, across the two fixture states.
+- **How the criterion is measured:** Manual inspection with Chromium DevTools. For each displayed label, record its computed text color and effective background in the fixture, then calculate WCAG relative-luminance contrast. If the background varies, use the lowest ratio under its text. Record each ratio without rounding up to pass.
+- **Target:** Every label reaches 8:1.
+- **Minimum acceptable:** Every label reaches 7:1.
+- **Boundary:** Keep existing status meanings and the overdue deadline. Keep both states legible when they share a row. Preserve readable next-action text and access to repair details.
+
+### AC-2 — Legible, independent labels
+
+- **What is measured:** The technician can read separate repair and overdue handover labels on the Open repairs list. Inspect each relevant row in both fixture states at the shared viewport.
+- **How the criterion is measured:** Manual inspection. Inspect the computed font size in DevTools, then enable grayscale or the achromatopsia emulation in Chromium. For each state, verify that text identifies Open or Locked out and that overdue handover has a separate readable text cue when due. Check that the labels fit without clipping or horizontal scrolling, including on the locked-out and overdue row.
+- **Target:** Every relevant label is at least 16 CSS px, and all fixture rows pass the grayscale and layout checks.
+- **Minimum acceptable:** Every relevant label is at least 14 CSS px, and all fixture rows pass the grayscale and layout checks.
+- **Boundary:** Preserve access to the next action and other existing list information. Wrapping is acceptable. Keep both statuses visible together, and preserve the ability to open a repair from its row.
+
+### AC-3 — At-a-glance recognition on a tablet
+
+- **What is measured:** Correct recognition and time to state both the repair and overdue status for one named machine on each trial, with tinted safety glasses and representative night-shift viewing conditions.
+- **How the criterion is measured:** Manual timed walkthrough. Prepare six full-size list views per version using the fixture, balancing named presses and including both overdue and non-overdue rows. Include Press 12 in its locked-out and overdue state. Randomize trial order and alternate version order across two participants acting as incoming technicians. For each trial, name the press before revealing the list, start timing on reveal, and stop when the participant has stated both statuses. Record the answer, elapsed time, and whether the participant moves closer, zooms, or opens the repair. Keep both seeded rows in the starting viewport. Record tablet, browser, brightness, lighting, eyewear, and starting viewing distance.
+- **Target:** All 12 trials are correct within 3 seconds without moving closer, zooming, or opening the repair.
+- **Minimum acceptable:** At least 10 of 12 trials are correct within 5 seconds without those aids, with zero locked-out rows misidentified as open and zero overdue states missed on locked-out rows.
+- **Boundary:** Preserve the existing handover and release workflow. A participant can still open the full repair and find the next action through the existing interface.
 
 ## 7. Validation status `[003]`
 
 The human checks for SC-004 and SC-005 and the previously blocked browser photo check are
-**not** silently marked satisfied. Source applicability, real verifier and remover authority,
+**not** silently marked satisfied. `[A4-CR-4]` SC-008 is likewise outstanding: the AC-1 and AC-2
+manual inspections and the AC-3 tablet walkthrough with two participants must be run and recorded
+for both V2 and the candidate before REQ-10 is claimed as met. Source applicability, real verifier and remover authority,
 fault identity, time corrections and actual operating evidence still need stakeholder
 confirmation.
 
@@ -470,14 +565,22 @@ Both are now **in scope** (REQ-07, REQ-08); see R-03 and R-04.
 | R-15 | 001 FR-009 | Entry stamped with name and time only | 002 FR-009 (adds shift) | REMOVED (extended) |
 | R-16 | 001 FR-010/011 | View and list without acknowledgment/verification state | 002 FR-010/011 | REMOVED (extended) |
 | R-17 | 001 Context, Status "Draft (V1)" | 001 as the V1 spec | 002 §"V1 implementation clarifications": "002 supersedes 001 for V1" | REMOVED |
+| R-18 | 002 FR-017, US3-6 | An overdue handover is shown as "Not acknowledged" and "highlighted" in the open-repairs list, with no definition of the highlight | A4-CR-4: FR-017 (text cue "Handover overdue" wherever acknowledgment state is shown) + FR-028 (legibility rules) | REVISED |
+| R-19 | 002 FR-011, US3-4 | Open-repairs list shows machine, shift, technician, next action and acknowledgment state, with no repair status and no row-membership rule | A4-CR-4: FR-011 (adds repair status, one row per machine with any unclosed record, row opens the repair) | REVISED |
+| R-20 | 002 FR-010 | Machine-view status set Open / Locked out / Handled | A4-CR-4: FR-010 (adds Awaiting closeout and shares the list vocabulary) | REVISED (documents existing V2 status) |
+| R-21 | 002 SC-005 | 30-second comprehension criterion did not separate list-level recognition from machine-view comprehension | A4-CR-4: SC-005 (machine view only) + SC-008 (list, AC-1 – AC-3) | REVISED |
 
-## 13. Ambiguities noted during consolidation (not resolved here)
+## 13. Ambiguities noted during consolidation
 
-These are recorded so that a reviewer can decide. Phase 1 changes no behavior to settle them.
+### Open
+
+These are recorded so that a reviewer can decide. No behavior has been changed to settle them.
 
 - **A-1 (new isolation after first good part)**: 002 said a new isolation after first good part "belongs to a new stop: close the completed event first". 003 FR-024 lets a new stop open without closing the earlier record. I treat only the "close first" clause as superseded. Whether a lock may be applied to a record in Pending closeout (good part recorded, not closed) is not stated in 003.
 - **A-2 (SC-007 state set)**: SC-007 names three states, while FR-027 lists five display labels. I mapped the three awaiting labels onto "Awaiting verification" but did not rewrite SC-007.
 - **A-3 (sensor data area)**: 001's edge case "a machine without sensors shows no sensor data area" was dropped from 002 without a contradicting rule. I kept the part that FR-002 still covers (no sensor-fault or missing-data indication) and did not restate the "no data area" wording as a requirement.
-- **A-4 (status vocabulary vs. code)**: FR-010 lists status as Open / Locked out / Handled. The V2 code also shows "Awaiting closeout" (FR-024's Pending closeout) and the handover labels "Reacknowledgment required" and "Current shift". These follow from FR-024/FR-025 but are not named in FR-010 or FR-011.
-- **A-5 (overdue highlight and status legibility)**: FR-017 requires "Not acknowledged" to be "highlighted" in the open-repairs list, and FR-010/011 require status and acknowledgment state, but neither says how they must be presented or how legible they must be. In the current V2 list, both are 9px badges. The highlight is a tinted badge plus a colored left border, and "Open" and "Locked out" share the same badge style. This is the area that change request A4-CR-4 will address in a later phase.
-- **A-6 (Pending closeout and acknowledgment)**: FR-025 makes every *unclosed* event (including Pending closeout records) owe acknowledgment. FR-011 lists "open repairs". The spec does not say whether Pending closeout records count as "open repairs" in the list.
+### Resolved by A4-CR-4 (2026-11-29)
+
+- **A-4 (status vocabulary)**: resolved. The repair statuses (Open, Locked out, Awaiting closeout, plus Handled in the machine view) are named in FR-010, FR-011 and FR-028. The acknowledgment states, including the overdue cue, are named in FR-017.
+- **A-5 (overdue highlight and status legibility)**: resolved by REQ-10 / FR-028, FR-017 and AC-1 – AC-3 (§6A).
+- **A-6 (Pending closeout in Open repairs)**: resolved, keeping V2 behavior. A machine's record awaiting closeout that owes acknowledgment appears in Open repairs (FR-011).
