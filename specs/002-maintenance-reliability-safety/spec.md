@@ -1,3 +1,5 @@
+> **HISTORICAL — SUPERSEDED.** This file is kept for history only; the single current spec is [specs/003-v2-record-integrity/spec.md](../003-v2-record-integrity/spec.md).
+
 # Feature Specification: Downtime, Handover and Lockout Records at the Press
 
 **Feature Branch**: `002-maintenance-reliability-safety`
