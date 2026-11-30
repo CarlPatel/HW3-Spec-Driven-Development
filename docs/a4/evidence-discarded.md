@@ -12,9 +12,13 @@
 
 | Criterion | Baseline on V2 | Result on this branch | Target met? | Evidence |
 | --- | --- | --- | --- | --- |
-| AC-1 — Label contrast | Shared Step 3 baseline from V2 CSS is 4.89:1 for repair status and 5.33:1 for overdue handover. | Personal check pending. | Pending | [Shared procedure and baseline](quality-requirement.md). |
-| AC-2 — Legible, independent labels | Shared Step 3 baseline is 9 CSS px. | Personal size, grayscale, and layout checks pending. | Pending | [Shared procedure and baseline](quality-requirement.md). |
-| AC-3 — At-a-glance recognition | Personal tablet trials pending. | Personal tablet trials pending. | Pending | [Shared timed walkthrough](quality-requirement.md#ac-3--at-a-glance-recognition-on-a-tablet). |
+| AC-1 — Label contrast | Shared Step 3 baseline from V2 CSS is 4.89:1 for repair status and 5.33:1 for overdue handover. | Codex measured 13.52:1 (Open), 11.39:1 (Locked out), and 11.36:1 (overdue). | Yes in Codex check. Personal check pending. | [Browser verification](#supplemental-browser-verification-by-codex). |
+| AC-2 — Legible, independent labels | Shared Step 3 baseline is 9 CSS px. | Codex measured 16 CSS px, with readable grayscale text, no detected clipping or horizontal overflow, and both states visible together on Press 12 at 06:40. | Yes in Codex check. Personal check pending. | [Browser verification](#supplemental-browser-verification-by-codex). |
+| AC-3 — At-a-glance recognition | Run per the supplied CSV. 12 trials recorded, 0/12 explicitly identified both statuses. | Run per the supplied CSV. 12 trials recorded, 0/12 explicitly identified both statuses. | No. Neither version met the minimum on the recorded answers. | [Trial scoring](#ac-3-trial-scoring) and [shared procedure](quality-requirement.md#ac-3--at-a-glance-recognition-on-a-tablet). |
+
+### AC-3 trial scoring
+
+ [Trial Data.csv](https://chatgpt.com/library?file_id=libfile_d34269d7dd08819193ffb01d8ac9e56c&account_id=personal) contains 12 rows per version, all reporting 3 seconds and no aids. Both versions scored 12/12 on repair status alone and 0/12 on explicitly identifying both required statuses. On each version, seven answers omitted handover status and five said “Not acknowledged” without stating whether it was overdue. Even counting all five as shorthand for overdue, each version would score 5/12, below the 10/12 minimum. The CSV does not document the prescribed tablet, tinted eyewear, lighting, brightness, or viewing distance.
 
 ## 2. Regression check
 
@@ -22,7 +26,7 @@ The [V2 matrix](../traceability-v2.md) records technical checks and remaining va
 
 | Requirement | Still satisfied? | Evidence |
 | --- | --- | --- |
-| V2 requirements and scenarios rechecked by Carl | Pending | Add requirement IDs, check procedures, and observed outcomes after the personal rerun. |
+| V2 requirements and scenarios rechecked by Carl | Pending | Add personally observed results. [Supplemental Codex checks](#supplemental-browser-verification-by-codex) cover row navigation, next-action display, handover acknowledgment, and the test suite. |
 
 ## 3. Problems found
 
@@ -58,7 +62,6 @@ Compared the frontend from the original `v2` ref with candidate `10410c6` at 768
 | Check | Original V2 | Candidate |
 | --- | --- | --- |
 | AC-1 — Contrast calculated from browser-computed colors | Open and Locked out 4.89:1, overdue handover 5.33:1 | Open 13.52:1, Locked out 11.39:1, overdue handover 11.36:1. All exceed the 8:1 target. |
-| AC-2 — Computed font size and layout at 06:10 and 06:40 | 9 CSS px. No horizontal overflow. | 16 CSS px. No horizontal overflow or measured label clipping. Both rows' labels fit in the viewport. At 06:40, Press 12 shows Locked out and Handover overdue together. Grayscale emulation was not run in this check. |
-| AC-3 — Timed physical tablet trial | Not run. | Not run. |
+| AC-2 — Computed font size and layout at 06:10 and 06:40 | 9 CSS px. No horizontal overflow. | 16 CSS px. No horizontal overflow or measured label clipping. Both rows' labels fit in the viewport. At 06:40, Press 12 shows Locked out and Handover overdue together. In a follow-up at the same viewport, Codex visually inspected both times with a CSS grayscale filter applied to temporary copies. The labels remained readable at both times. V2 still showed “Not acknowledged” without explicit overdue wording. The candidate explicitly showed “Handover overdue” at 06:40. The filter served as the grayscale check. |
 
 On the candidate, clicking Press 12 opened its repair and displayed the next action. Acknowledging Molder 8 as Maya cleared its overdue cue while Press 12 stayed overdue. All 30 tests passed and the build succeeded, including the frozen V1 checksum verification.
