@@ -24,6 +24,15 @@ mock apps. Reset/reload restores demo records; no push or deployment is performe
    the shift: the earlier repair is not Verified. Resume the unrelated stop and
    advance through the next full shift: verification becomes supported. Same-code
    recurrence reopens instead; unknown codes keep classification pending.
+7. A4-CR-4: fresh session, select Open repairs. At 06:10 Molder 8 reads "Open" and Press 12
+   "Locked out", each with a separate acknowledgment label. Press +15 min twice (06:40): both
+   rows add "Handover overdue" while keeping their status; tapping Press 12 opens the full repair.
+   Scripted check at 768 × 1024: `node scripts/a4-visual-check.mjs` (Node 22+, local Chrome;
+   candidate only — baseline values come from the group's deployed `v2` branch). Manual AC-1/AC-2
+   and the AC-3 tablet walkthrough use the sheets in docs/a4-evidence/.
+
+Note: on a Windows checkout with core.autocrlf=true, `npm run build`/`npm start` stop with
+"Frozen V1 changed" (CRLF line endings); this is environmental — see docs/a4-evidence/regression.md.
 
 Domain tests include these scenarios plus exact boundaries, multiple intervals,
 retained user identities, role denials and unchanged capture/closure/note behavior.

@@ -56,7 +56,7 @@ V2 deployment before replacing pending deployment links.
 ## Specifications and planning
 
 - [V1 spec and original plan](specs/002-maintenance-reliability-safety/)
-- [V2 revised spec](specs/003-v2-record-integrity/spec.md),
+- [Current consolidated spec](specs/003-v2-record-integrity/spec.md) (single source of truth; 001/002 are historical),
   [plan](specs/003-v2-record-integrity/plan.md),
   [tasks](specs/003-v2-record-integrity/tasks.md),
   [walkthrough](specs/003-v2-record-integrity/quickstart.md)
@@ -74,6 +74,11 @@ V2 deployment before replacing pending deployment links.
   critical isolation changes require reacknowledgment.
 - F-05: repair verification needs an uninterrupted full recorded operating shift.
   Different-code stops interrupt that evidence; unknown codes remain pending.
+- A4-CR-4 (REQ-10): Open repairs shows each press's repair status (Open / Locked out /
+  Awaiting closeout) and handover state as separate 16 px high-contrast text labels that do not
+  rely on hue; the overdue cue now reads "Handover overdue". Scripted 768 × 1024 check:
+  `node scripts/a4-visual-check.mjs` (candidate only; baseline is the deployed `v2` branch).
+  Manual AC-1/AC-2 and the AC-3 tablet walkthrough are pending; see [docs/a4-evidence](docs/a4-evidence/).
 
 The user approved these prototype defaults. Stakeholder policy remains unconfirmed;
 reason categories remain a proxy for fault identity. Human SC-004/005 checks and
