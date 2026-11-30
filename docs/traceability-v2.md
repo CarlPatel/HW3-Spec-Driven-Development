@@ -6,9 +6,9 @@ its satisfaction assessments describe V1, not V2. This companion matrix tracks
 V2 implementation and technical checks against the revised requirements.
 
 Evidence citations retain the original transcript key and resolved locators in
-[interview-evidence.csv](../evidence/interview-evidence.csv). The revised rules are
-in [003 V2 spec](../specs/003-v2-record-integrity/spec.md); unchanged rules remain
-in the [002 V1 spec](../specs/002-maintenance-reliability-safety/spec.md).
+[interview-evidence.csv](../evidence/interview-evidence.csv). All rules in force are
+in the single consolidated [003 spec](../specs/003-v2-record-integrity/spec.md) (2026-11-29); the
+[002 V1 spec](../specs/002-maintenance-reliability-safety/spec.md) is historical.
 
 | Requirement | Stakeholder evidence | Goal IDs | V1 evaluation → V2 requirement | V2 implementation | Technical check / remaining validation |
 |---|---|---|---|---|---|
@@ -21,6 +21,7 @@ in the [002 V1 spec](../specs/002-maintenance-reliability-safety/spec.md).
 | REQ-07 — handover | T1-L47; T10-L11; T11-L22 | G1.3.5 | F-04 → FR-025; replace latest-note eligibility in FR-016/017 | domain.js: isolationFingerprint, handover, acknowledge; app.js: handover status/control | Boundary, note persistence, role, dated-shift and critical-change checks pass; browser note does not clear overdue acknowledgment |
 | REQ-08 — repair verification | T1-L34/L90; T9-L22 | G1.9 | F-03/F-05 → FR-024/026/027; strengthen FR-018/019 | domain.js: verificationEvidence, reconcileRepeats, verification; app.js: verification evidence/history/repeat links | Interrupted/complete shifts, unknown/late reason, matching/different categories and deadline checks pass; reason-code proxy still needs stakeholder confirmation |
 | REQ-09 — complete records | T6-L81/L96/L98/L111 | G3.4 | F-01 → FR-021/022; strengthen FR-020 beyond active locks | domain.js: isolationMissing, closeMissing, authorizeRelease, acknowledge; app.js: retained evidence/missing-field display | Removed unverified record blocks release/closure; verified applicable active isolation can hand over; required fields remain visible |
+| REQ-10 — at-a-glance status (A4-CR-4) | Change request A4-CR-4 (Teo Salinas); no transcript line supplied | G1.3.2; G1.3.5; G2.1 (quality G4) | A4-CR-4 → FR-028; revise FR-010/011/017 ("Handover overdue"), SC-005; add SC-008 and §6A AC-1–AC-3 | domain.js: repairStatus, handover label; app.js: rowLabels (two-label Open repairs row), pendingView; styles.css: label tokens/.row-status/.row-handover | npm test: §6A fixture, status vocabulary, closeout-overdue and contrast token checks pass; scripted 768×1024 Chromium check ([docs/a4-evidence](a4-evidence/visual-check.md)) passes 45/45 on candidate. Manual AC-1/AC-2 and human AC-3 remain unverified |
 
 ## Assessment scope
 

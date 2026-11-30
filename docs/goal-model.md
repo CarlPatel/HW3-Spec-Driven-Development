@@ -159,3 +159,22 @@ compromises, C-2 remains unresolved, and I-2 keeps both resumption and durabilit
 The user approved mock defaults, not real stakeholder safety policy. No new goals
 for real sensors, authentication, persistence or retrospective corrections are added.
 See specs/003-v2-record-integrity/spec.md for revised FRs and acceptance scenarios.
+
+## A4 change request A4-CR-4 — 2026-11-29
+
+Source: change request A4-CR-4 from Teo Salinas (night-shift technician). With tinted safety
+glasses on, the status badges and the overdue highlight on the open-repairs list blur together.
+No transcript line (T#-L#) was supplied for this request, and that gap stays visible
+(Constitution II).
+
+- **REQ-10** (FR-028; revises FR-010/011/017; SC-008; spec §6A AC-1–AC-3): Open repairs shows
+  each press's repair status and overdue-handover status as independent, legible text labels,
+  without relying on hue.
+  - Goals: G1.3.2 (open-repair state shown at the press), G1.3.5 (handover acknowledgment;
+    the overdue cue is renamed "Handover overdue") and G2.1 (a locked-out press must not be
+    misread as open). Quality parent: G4.
+  - Owner: Teo.
+  - No new goal is added. REQ-10 refines how existing goals are presented and does not change
+    status meanings, the 30-minute deadline, or the handover, release and isolation rules.
+
+See specs/003-v2-record-integrity/spec.md, which is now the single current specification.
