@@ -1,0 +1,218 @@
+{
+ "v2": {
+  "t0610": {
+   "clock": "Nov 15, 06:10 AM",
+   "scrollWidth": 768,
+   "innerWidth": 768,
+   "rows": [
+    {
+     "name": "Press 12",
+     "labels": [
+      {
+       "text": "Locked out",
+       "color": "rgb(137, 96, 29)",
+       "background": "rgb(251, 239, 209)",
+       "fontSize": "9px",
+       "ratio": 4.892483059097411,
+       "clipped": false
+      },
+      {
+       "text": "Awaiting acknowledgment",
+       "color": "rgb(82, 104, 83)",
+       "background": "rgb(237, 241, 235)",
+       "fontSize": "9px",
+       "ratio": 5.307077401713126,
+       "clipped": false
+      }
+     ],
+     "inViewport": true,
+     "next": "Inspect pressure drop; electrical isolation still needed",
+     "overdueRowClass": false
+    },
+    {
+     "name": "Molder 8",
+     "labels": [
+      {
+       "text": "Open",
+       "color": "rgb(137, 96, 29)",
+       "background": "rgb(251, 239, 209)",
+       "fontSize": "9px",
+       "ratio": 4.892483059097411,
+       "clipped": false
+      },
+      {
+       "text": "Awaiting acknowledgment",
+       "color": "rgb(82, 104, 83)",
+       "background": "rgb(237, 241, 235)",
+       "fontSize": "9px",
+       "ratio": 5.307077401713126,
+       "clipped": false
+      }
+     ],
+     "inViewport": true,
+     "next": "Pressure test before restart",
+     "overdueRowClass": false
+    }
+   ]
+  },
+  "t0640": {
+   "clock": "Nov 15, 06:40 AM",
+   "scrollWidth": 768,
+   "innerWidth": 768,
+   "rows": [
+    {
+     "name": "Press 12",
+     "labels": [
+      {
+       "text": "Locked out",
+       "color": "rgb(137, 96, 29)",
+       "background": "rgb(251, 239, 209)",
+       "fontSize": "9px",
+       "ratio": 4.892483059097411,
+       "clipped": false
+      },
+      {
+       "text": "Not acknowledged",
+       "color": "rgb(153, 67, 33)",
+       "background": "rgb(248, 227, 215)",
+       "fontSize": "9px",
+       "ratio": 5.3345927875912516,
+       "clipped": false
+      }
+     ],
+     "inViewport": true,
+     "next": "Inspect pressure drop; electrical isolation still needed",
+     "overdueRowClass": true
+    },
+    {
+     "name": "Molder 8",
+     "labels": [
+      {
+       "text": "Open",
+       "color": "rgb(137, 96, 29)",
+       "background": "rgb(251, 239, 209)",
+       "fontSize": "9px",
+       "ratio": 4.892483059097411,
+       "clipped": false
+      },
+      {
+       "text": "Not acknowledged",
+       "color": "rgb(153, 67, 33)",
+       "background": "rgb(248, 227, 215)",
+       "fontSize": "9px",
+       "ratio": 5.3345927875912516,
+       "clipped": false
+      }
+     ],
+     "inViewport": true,
+     "next": "Pressure test before restart",
+     "overdueRowClass": true
+    }
+   ]
+  },
+  "tap": {
+   "m8": "Molder 8",
+   "p12": "Press 12 Red Fox"
+  }
+ },
+ "candidate": {
+  "t0610": {
+   "clock": "Nov 15, 06:10 AM",
+   "scrollWidth": 768,
+   "innerWidth": 768,
+   "rows": [
+    {
+     "name": "Press 12",
+     "labels": [
+      {
+       "text": "Locked out",
+       "color": "rgb(255, 255, 255)",
+       "background": "rgb(92, 26, 11)",
+       "fontSize": "16px",
+       "ratio": 13.062525044064264,
+       "clipped": false
+      }
+     ],
+     "inViewport": true,
+     "next": "Inspect pressure drop; electrical isolation still needed",
+     "overdueRowClass": false
+    },
+    {
+     "name": "Molder 8",
+     "labels": [
+      {
+       "text": "Open",
+       "color": "rgb(20, 48, 42)",
+       "background": "rgb(255, 255, 255)",
+       "fontSize": "16px",
+       "ratio": 14.13228854036231,
+       "clipped": false
+      }
+     ],
+     "inViewport": true,
+     "next": "Pressure test before restart",
+     "overdueRowClass": false
+    }
+   ]
+  },
+  "t0640": {
+   "clock": "Nov 15, 06:40 AM",
+   "scrollWidth": 768,
+   "innerWidth": 768,
+   "rows": [
+    {
+     "name": "Press 12",
+     "labels": [
+      {
+       "text": "Locked out",
+       "color": "rgb(255, 255, 255)",
+       "background": "rgb(92, 26, 11)",
+       "fontSize": "16px",
+       "ratio": 13.062525044064264,
+       "clipped": false
+      },
+      {
+       "text": "Handover overdue",
+       "color": "rgb(61, 36, 0)",
+       "background": "rgb(255, 243, 214)",
+       "fontSize": "16px",
+       "ratio": 13.126297522912353,
+       "clipped": false
+      }
+     ],
+     "inViewport": true,
+     "next": "Inspect pressure drop; electrical isolation still needed",
+     "overdueRowClass": true
+    },
+    {
+     "name": "Molder 8",
+     "labels": [
+      {
+       "text": "Open",
+       "color": "rgb(20, 48, 42)",
+       "background": "rgb(255, 255, 255)",
+       "fontSize": "16px",
+       "ratio": 14.13228854036231,
+       "clipped": false
+      },
+      {
+       "text": "Handover overdue",
+       "color": "rgb(61, 36, 0)",
+       "background": "rgb(255, 243, 214)",
+       "fontSize": "16px",
+       "ratio": 13.126297522912353,
+       "clipped": false
+      }
+     ],
+     "inViewport": true,
+     "next": "Pressure test before restart",
+     "overdueRowClass": true
+    }
+   ]
+  },
+  "tap": {
+   "m8": "Molder 8",
+   "p12": "Press 12 Red Fox"
+  }
+ }
+}

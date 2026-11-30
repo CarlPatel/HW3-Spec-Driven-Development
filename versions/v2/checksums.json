@@ -1,0 +1,9 @@
+{
+  "baseline": "816cdef505795e51f81c98383af19eeae6be117c",
+  "files": {
+    "index.html": "d5de5df184a3b211db1a47d623d7cde93f4e6a05ec737f99141e941bccc06133",
+    "styles.css": "94413d05146a55150c6b9daefa8cb5b8b7a99bf7893a8e6c92797473dac5d2ee",
+    "domain.js": "05aef10b7b8b923ecd3aab03f50ca7012522f1856cc67883aae30f53efe9917e",
+    "app.js": "ee1813e3a3fdbee22ebca0b7b074ebd97f816d75efd82c262be08bdb447a59eb"
+  }
+}

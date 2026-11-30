@@ -210,6 +210,13 @@ export function handover(s, e) {
     (s.now - sh.start >= 30 * 60000 ? 'Not acknowledged' : changed ? 'Reacknowledgment required' : 'Awaiting acknowledgment') : 'Current shift',
     overdue: prior && !ack && s.now - sh.start >= 30 * 60000};
 }
+// FR-028/FR-029 (REQ-05/REQ-07), CR-4: list presentation only; derives labels from existing rules.
+export function listRow(s, e) {
+  const status = activeLocks(e).length ? 'Locked out' : e.firstGoodAt !== null ? 'Awaiting closeout' : 'Open';
+  const h = handover(s, e);
+  return {status, statusKind: status === 'Locked out' ? 'locked' : 'open', overdue: h.overdue,
+    handoverText: h.overdue ? 'Handover overdue' : h.label};
+}
 export function acknowledge(s, e, u) {
   editable(e); role(u, ['Technician', 'Shift Supervisor']);
   const sh = shiftAt(s.now), h = handover(s, e);

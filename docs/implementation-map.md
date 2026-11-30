@@ -20,3 +20,7 @@ No stakeholder satisfaction status or learning-log reflections are asserted.
 boundaries, cross-user lock removal, late repeat coding, and closed-record immutability.
 Transcript key and original model references: docs/goal-model.md §1 and 002 spec's
 15-goal table. Human interview-evidence assurance remains part of Step 4.
+
+CR-4 (specs/004-cr4-status-legibility, FR-028–030): Open repairs row labels —
+`listRow` in frontend/domain.js, `rowLabels` in frontend/app.js, label tokens in
+frontend/styles.css; see docs/cr4-change-map.md.

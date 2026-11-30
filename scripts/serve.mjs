@@ -16,4 +16,4 @@ http.createServer(async (req, res) => {
     res.writeHead(200, {'Content-Type': ({'.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css'})[extname(path)] || 'application/octet-stream', 'Cache-Control': 'no-store'});
     res.end(data);
   } catch {res.writeHead(404);res.end('Not found');}
-}).listen(port, '127.0.0.1', () => console.log(`Compare: http://localhost:${port}/ | V2: http://localhost:${port}/v2/`));
+}).listen(port, '127.0.0.1', () => console.log(`Compare: http://localhost:${port}/ | V2: http://localhost:${port}/v2/ | Candidate: http://localhost:${port}/candidate/`));
