@@ -1,0 +1,50 @@
+{
+  "revision": "647800d",
+  "chromium": "158.0.8127.37",
+  "viewport": {
+    "width": 768,
+    "height": 1024
+  },
+  "zoom": "100%",
+  "clock": "Nov 15, 06:40 AM",
+  "checks": [
+    {
+      "id": "A",
+      "machine": "Molder 8",
+      "actual": {
+        "status": "Open",
+        "handover": "Handover overdue"
+      },
+      "pass": true
+    },
+    {
+      "id": "B",
+      "machine": "Press 12",
+      "actual": {
+        "status": "Locked out",
+        "handover": "Handover overdue"
+      },
+      "pass": true
+    },
+    {
+      "id": "C",
+      "machine": "Molder 8",
+      "actual": {
+        "status": "Open",
+        "handover": "Acknowledged"
+      },
+      "pass": true
+    },
+    {
+      "id": "D",
+      "machine": "Press 12",
+      "actual": {
+        "status": "Locked out",
+        "handover": "Handover overdue"
+      },
+      "pass": true
+    }
+  ],
+  "passed": 4,
+  "total": 4
+}
