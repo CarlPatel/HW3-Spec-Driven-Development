@@ -1,0 +1,50 @@
+{
+  "revision": "5d686de",
+  "chromium": "158.0.8127.38",
+  "viewport": {
+    "width": 768,
+    "height": 1024
+  },
+  "zoom": "100%",
+  "clock": "11月15日 06:40",
+  "checks": [
+    {
+      "id": "A",
+      "machine": "Molder 8",
+      "actual": {
+        "status": "Open",
+        "handover": "Not acknowledged"
+      },
+      "pass": false
+    },
+    {
+      "id": "B",
+      "machine": "Press 12",
+      "actual": {
+        "status": "Locked out",
+        "handover": "Not acknowledged"
+      },
+      "pass": false
+    },
+    {
+      "id": "C",
+      "machine": "Molder 8",
+      "actual": {
+        "status": "Open",
+        "handover": "Acknowledged"
+      },
+      "pass": true
+    },
+    {
+      "id": "D",
+      "machine": "Press 12",
+      "actual": {
+        "status": "Locked out",
+        "handover": "Not acknowledged"
+      },
+      "pass": false
+    }
+  ],
+  "passed": 1,
+  "total": 4
+}

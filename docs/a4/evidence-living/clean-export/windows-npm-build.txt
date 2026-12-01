@@ -1,0 +1,12 @@
+
+> press-maintenance-v2@2.0.0 build
+> node scripts/build.mjs
+
+file:///D:/17626/assignment_4/HW3-Spec-Driven-Development-a4-living-gtmancobrar/scripts/build.mjs:6
+  if (actual !== expected) throw new Error(`Frozen V1 changed: ${file}`);
+                                 ^
+
+Error: Frozen V1 changed: index.html
+    at file:///D:/17626/assignment_4/HW3-Spec-Driven-Development-a4-living-gtmancobrar/scripts/build.mjs:6:34
+
+Node.js v24.12.0
