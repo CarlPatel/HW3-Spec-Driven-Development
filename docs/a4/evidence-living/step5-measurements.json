@@ -1,0 +1,408 @@
+{
+  "measuredAt": "2026-12-01T19:44:19.189Z",
+  "viewport": "768x1024 @1x, 100% zoom, Chromium (Chrome)",
+  "baseline": {
+    "version": "v2-baseline",
+    "url": "http://127.0.0.1:4200/v2/",
+    "states": [
+      {
+        "state": "0610",
+        "hOverflow": false,
+        "rows": [
+          {
+            "machine": "Press 12",
+            "labels": [
+              {
+                "kind": "repair status",
+                "text": "Locked out",
+                "fg": [
+                  137,
+                  96,
+                  29
+                ],
+                "bg": [
+                  251,
+                  239,
+                  209
+                ],
+                "fontPx": 9,
+                "clipped": false,
+                "inViewport": true,
+                "contrast": 4.892
+              },
+              {
+                "kind": "handover",
+                "text": "Awaiting acknowledgment",
+                "fg": [
+                  82,
+                  104,
+                  83
+                ],
+                "bg": [
+                  237,
+                  241,
+                  235
+                ],
+                "fontPx": 9,
+                "clipped": false,
+                "inViewport": true,
+                "contrast": 5.307
+              }
+            ]
+          },
+          {
+            "machine": "Molder 8",
+            "labels": [
+              {
+                "kind": "repair status",
+                "text": "Open",
+                "fg": [
+                  137,
+                  96,
+                  29
+                ],
+                "bg": [
+                  251,
+                  239,
+                  209
+                ],
+                "fontPx": 9,
+                "clipped": false,
+                "inViewport": true,
+                "contrast": 4.892
+              },
+              {
+                "kind": "handover",
+                "text": "Awaiting acknowledgment",
+                "fg": [
+                  82,
+                  104,
+                  83
+                ],
+                "bg": [
+                  237,
+                  241,
+                  235
+                ],
+                "fontPx": 9,
+                "clipped": false,
+                "inViewport": true,
+                "contrast": 5.307
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "state": "0640",
+        "hOverflow": false,
+        "rows": [
+          {
+            "machine": "Press 12",
+            "labels": [
+              {
+                "kind": "repair status",
+                "text": "Locked out",
+                "fg": [
+                  137,
+                  96,
+                  29
+                ],
+                "bg": [
+                  251,
+                  239,
+                  209
+                ],
+                "fontPx": 9,
+                "clipped": false,
+                "inViewport": true,
+                "contrast": 4.892
+              },
+              {
+                "kind": "handover",
+                "text": "Not acknowledged",
+                "fg": [
+                  153,
+                  67,
+                  33
+                ],
+                "bg": [
+                  248,
+                  227,
+                  215
+                ],
+                "fontPx": 9,
+                "clipped": false,
+                "inViewport": true,
+                "contrast": 5.335
+              }
+            ]
+          },
+          {
+            "machine": "Molder 8",
+            "labels": [
+              {
+                "kind": "repair status",
+                "text": "Open",
+                "fg": [
+                  137,
+                  96,
+                  29
+                ],
+                "bg": [
+                  251,
+                  239,
+                  209
+                ],
+                "fontPx": 9,
+                "clipped": false,
+                "inViewport": true,
+                "contrast": 4.892
+              },
+              {
+                "kind": "handover",
+                "text": "Not acknowledged",
+                "fg": [
+                  153,
+                  67,
+                  33
+                ],
+                "bg": [
+                  248,
+                  227,
+                  215
+                ],
+                "fontPx": 9,
+                "clipped": false,
+                "inViewport": true,
+                "contrast": 5.335
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "press12RowOpens": {
+      "title": "Press 12 Red Fox",
+      "next": "Inspect pressure drop; electrical isolation still needed"
+    }
+  },
+  "candidate": {
+    "version": "living-candidate",
+    "url": "http://127.0.0.1:4201/v2/",
+    "states": [
+      {
+        "state": "0610",
+        "hOverflow": false,
+        "rows": [
+          {
+            "machine": "Press 12",
+            "labels": [
+              {
+                "kind": "repair status",
+                "text": "Locked out",
+                "fg": [
+                  255,
+                  255,
+                  255
+                ],
+                "bg": [
+                  17,
+                  27,
+                  23
+                ],
+                "fontPx": 16,
+                "clipped": false,
+                "inViewport": true,
+                "contrast": 17.603
+              },
+              {
+                "kind": "handover",
+                "text": "Awaiting acknowledgment",
+                "fg": [
+                  43,
+                  58,
+                  51
+                ],
+                "bg": [
+                  255,
+                  255,
+                  255
+                ],
+                "fontPx": 16,
+                "clipped": false,
+                "inViewport": true,
+                "contrast": 11.961
+              }
+            ]
+          },
+          {
+            "machine": "Molder 8",
+            "labels": [
+              {
+                "kind": "repair status",
+                "text": "Open",
+                "fg": [
+                  17,
+                  27,
+                  23
+                ],
+                "bg": [
+                  255,
+                  255,
+                  255
+                ],
+                "fontPx": 16,
+                "clipped": false,
+                "inViewport": true,
+                "contrast": 17.603
+              },
+              {
+                "kind": "handover",
+                "text": "Awaiting acknowledgment",
+                "fg": [
+                  43,
+                  58,
+                  51
+                ],
+                "bg": [
+                  255,
+                  255,
+                  255
+                ],
+                "fontPx": 16,
+                "clipped": false,
+                "inViewport": true,
+                "contrast": 11.961
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "state": "0640",
+        "hOverflow": false,
+        "rows": [
+          {
+            "machine": "Press 12",
+            "labels": [
+              {
+                "kind": "repair status",
+                "text": "Locked out",
+                "fg": [
+                  255,
+                  255,
+                  255
+                ],
+                "bg": [
+                  17,
+                  27,
+                  23
+                ],
+                "fontPx": 16,
+                "clipped": false,
+                "inViewport": true,
+                "contrast": 17.603
+              },
+              {
+                "kind": "handover",
+                "text": "Handover overdue",
+                "fg": [
+                  90,
+                  21,
+                  5
+                ],
+                "bg": [
+                  255,
+                  244,
+                  239
+                ],
+                "fontPx": 16,
+                "clipped": false,
+                "inViewport": true,
+                "contrast": 12.588
+              }
+            ]
+          },
+          {
+            "machine": "Molder 8",
+            "labels": [
+              {
+                "kind": "repair status",
+                "text": "Open",
+                "fg": [
+                  17,
+                  27,
+                  23
+                ],
+                "bg": [
+                  255,
+                  255,
+                  255
+                ],
+                "fontPx": 16,
+                "clipped": false,
+                "inViewport": true,
+                "contrast": 17.603
+              },
+              {
+                "kind": "handover",
+                "text": "Handover overdue",
+                "fg": [
+                  90,
+                  21,
+                  5
+                ],
+                "bg": [
+                  255,
+                  244,
+                  239
+                ],
+                "fontPx": 16,
+                "clipped": false,
+                "inViewport": true,
+                "contrast": 12.588
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "press12RowOpens": {
+      "title": "Press 12 Red Fox",
+      "next": "Inspect pressure drop; electrical isolation still needed"
+    }
+  },
+  "regressionCandidate": {
+    "REQ01_manualStop": true,
+    "REQ03_closeRefused": "Missing: Reason code; First good part",
+    "REQ04_noteSaved": true,
+    "REQ05_nextActionShown": "Step5 next action",
+    "REQ06_releaseRefusedWithLock": "Missing: Applicable source not recorded – Electrical; Lock removal – Hydraulic (r5)",
+    "REQ06_goodPartRefusedBeforeRelease": "Release not authorized",
+    "REQ06_releaseAfterRemoval": "Record updated.",
+    "REQ02_firstGoodPart": "Record updated.",
+    "REQ02_downtimeFrozen": "DOWNTIME\n15 min\nClock stopped · first good part",
+    "REQ03_closeAfterComplete": "Record updated.",
+    "REQ08_verificationLabel": "Awaiting evidence — full operating shift pending",
+    "REQ07_operatorRefused": "Requires Technician or Shift Supervisor role.",
+    "REQ07_ackByMaya": "Acknowledged",
+    "REQ09_handoverRefused": "Missing: Applicable source not recorded – Electrical"
+  },
+  "regressionBaseline": {
+    "REQ01_manualStop": true,
+    "REQ03_closeRefused": "Missing: Reason code; First good part",
+    "REQ04_noteSaved": true,
+    "REQ05_nextActionShown": "Step5 next action",
+    "REQ06_releaseRefusedWithLock": "Missing: Applicable source not recorded – Electrical; Lock removal – Hydraulic (r5)",
+    "REQ06_goodPartRefusedBeforeRelease": "Release not authorized",
+    "REQ06_releaseAfterRemoval": "Record updated.",
+    "REQ02_firstGoodPart": "Record updated.",
+    "REQ02_downtimeFrozen": "DOWNTIME\n15 min\nClock stopped · first good part",
+    "REQ03_closeAfterComplete": "Record updated.",
+    "REQ08_verificationLabel": "Awaiting evidence — full operating shift pending",
+    "REQ07_operatorRefused": "Requires Technician or Shift Supervisor role.",
+    "REQ07_ackByMaya": "Acknowledged",
+    "REQ09_handoverRefused": "Missing: Applicable source not recorded – Electrical"
+  }
+}
