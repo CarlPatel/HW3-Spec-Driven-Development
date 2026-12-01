@@ -1,6 +1,6 @@
 # AC-1 — Label contrast (manual recording sheet)
 
-Spec: [§6A AC-1](../../specs/003-v2-record-integrity/spec.md). Status: **NOT YET PERFORMED — manual inspection pending.**
+Spec: [§6A AC-1](../../specs/003-v2-record-integrity/spec.md). Status: **MEASURED 2026-12-01 (Step 5).** Every candidate label meets the 8:1 target; the V2 baseline fails the 7:1 minimum. Measured by a scripted Chromium check that the member ran with an assistant, using computed styles at the §6A setup. The member's own DevTools confirmation is recorded separately in the group evidence file.
 
 **Setup (§6A):** Chromium, 100% zoom, 768 × 1024 CSS px portrait. Use a fresh session with seeded
 records and select **Open repairs**. Measure at 06:10, then click **+15 min** twice to reach 06:40.
@@ -15,13 +15,14 @@ branch). They are not measured in this repository.
 
 | State | Machine | Label | Version | Computed text colour | Effective background | Ratio (unrounded) | ≥ 7:1 | ≥ 8:1 | Inspector / date |
 |---|---|---|---|---|---|---|---|---|---|
-| 06:10 | Molder 8 | Open | candidate | | | | | | |
-| 06:10 | Press 12 | Locked out | candidate | | | | | | |
-| 06:40 | Molder 8 | Open | candidate | | | | | | |
-| 06:40 | Molder 8 | Handover overdue | candidate | | | | | | |
-| 06:40 | Press 12 | Locked out | candidate | | | | | | |
-| 06:40 | Press 12 | Handover overdue | candidate | | | | | | |
-| 06:10 / 06:40 | (each of the above) | | V2 baseline | *from shared V2 baseline* | | | | | |
+| 06:10 | Molder 8 | Open | candidate | rgb(17, 27, 23) | rgb(255, 255, 255) | 17.603:1 | Yes | Yes | Step 5 scripted check, 2026-12-01 |
+| 06:10 | Press 12 | Locked out | candidate | rgb(255, 255, 255) | rgb(17, 27, 23) | 17.603:1 | Yes | Yes | Step 5 scripted check, 2026-12-01 |
+| 06:40 | Molder 8 | Open | candidate | rgb(17, 27, 23) | rgb(255, 255, 255) | 17.603:1 | Yes | Yes | Step 5 scripted check, 2026-12-01 |
+| 06:40 | Molder 8 | Handover overdue | candidate | rgb(90, 21, 5) | rgb(255, 244, 239) | 12.588:1 | Yes | Yes | Step 5 scripted check, 2026-12-01 |
+| 06:40 | Press 12 | Locked out | candidate | rgb(255, 255, 255) | rgb(17, 27, 23) | 17.603:1 | Yes | Yes | Step 5 scripted check, 2026-12-01 |
+| 06:40 | Press 12 | Handover overdue | candidate | rgb(90, 21, 5) | rgb(255, 244, 239) | 12.588:1 | Yes | Yes | Step 5 scripted check, 2026-12-01 |
+| 06:10 / 06:40 | Molder 8, Press 12 | Open / Locked out | V2 baseline (`v2` frontend) | rgb(137, 96, 29) | rgb(251, 239, 209) | 4.892:1 | No | No | Step 5 scripted check, 2026-12-01 |
+| 06:40 | Molder 8, Press 12 | Not acknowledged (V2's overdue label) | V2 baseline (`v2` frontend) | rgb(153, 67, 33) | rgb(248, 227, 215) | 5.335:1 | No | No | Step 5 scripted check, 2026-12-01 |
 
 ### Script reference (cross-check only, not the AC-1 measurement)
 
