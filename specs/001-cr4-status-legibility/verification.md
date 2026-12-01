@@ -5,7 +5,7 @@
 This file keeps two kinds of evidence separate:
 
 - **Part A — Claude's browser results (instrumented pre-check).** Automated measurements Claude ran during implementation. They are **not** the acceptance run.
-- **Part B — Step 5 acceptance checks (run by the user).** This part is empty and waits for the user's own AC-1/AC-2 inspection and the AC-3 physical tablet test.
+- **Part B — Step 5 acceptance checks (run by the user).** Use this part for the member’s own AC-1/AC-2 inspection and automated AC-3 run. The revised AC-3 procedure dates to December 1.
 
 ---
 
@@ -89,25 +89,19 @@ Fill this part in during Step 5. Part A must not be copied into it.
 | Candidate | 06:40 | Molder 8 | Open / overdue | | | | | | |
 | Candidate | 06:40 | Press 12 | Locked out / overdue | | | | | | |
 
-### AC-3 timed tablet walkthrough — status: **pending (Step 5)**
+### AC-3 — Overdue label updates after acknowledgment
 
-Environment: tablet ______ · browser ______ · brightness ______ · ambient lighting ______ · eyewear ______ · starting distance ______
+Supplemental run on December 1: **discarded candidate 4/4, V2 1/4**. Codex ran the same Chromium assertions on clean exports of `10410c6` and `5d686de`. V2 passed check C and failed A, B, and D because its overdue text read **Not acknowledged**. The group checkout stores the captured labels, JSON reports and screenshots in `docs/a4/ac3-evidence/`, with the repeatable check at `docs/a4/check-ac3.mjs`. The original timed results remain in the group evidence.
 
-| Trial | Participant | Version | View (time) | Named press | Stated repair status | Stated handover | Correct? | Time (s) | Moved closer / zoomed / opened? |
-|---|---|---|---|---|---|---|---|---|---|
-| 1 | | | | | | | | | |
-| 2 | | | | | | | | | |
-| 3 | | | | | | | | | |
-| 4 | | | | | | | | | |
-| 5 | | | | | | | | | |
-| 6 | | | | | | | | | |
-| 7 | | | | | | | | | |
-| 8 | | | | | | | | | |
-| 9 | | | | | | | | | |
-| 10 | | | | | | | | | |
-| 11 | | | | | | | | | |
-| 12 | | | | | | | | | |
+Personal run status: **pending**. Record personal results in the table below.
 
-Pass rule (SC-003):
-- **Target**: 12/12 correct within 3 s with no aids.
-- **Minimum**: at least 10/12 correct within 5 s, each of those also completed with no aids, plus zero locked-out rows read as open and zero missed overdue states on locked-out rows across all 12 trials.
+Use a fresh Chromium session at 768 × 1024 CSS px, portrait, 100% zoom, with the seeded repairs and no network throttling. At 06:40, record both rows. Open Molder 8 with an eligible incoming-shift technician account, select **Acknowledge handover**, then record both rows again. Assert the expected visible text in each named row. Match **Acknowledged** as the positive state. Save the browser output and before and after screenshots.
+
+| Check | Expected visible row state | Baseline V2 observed / pass | Candidate observed / pass |
+| --- | --- | --- | --- |
+| A. Molder 8 before | Open and Handover overdue | Pending | Pending |
+| B. Press 12 before | Locked out and Handover overdue | Pending | Pending |
+| C. Molder 8 after | Open and Acknowledged, overdue cue absent | Pending | Pending |
+| D. Press 12 after | Locked out and Handover overdue | Pending | Pending |
+
+**Target and minimum:** 4 of 4 row checks pass. Record the variant and commit for each run in the group evidence.

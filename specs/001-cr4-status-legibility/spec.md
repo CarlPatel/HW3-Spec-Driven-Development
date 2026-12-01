@@ -6,6 +6,8 @@
 
 **Status**: Draft
 
+**Acceptance revision**: On December 1, the shared AC-3 changed from a timed tablet walkthrough to a browser check of the overdue label before and after acknowledging Molder 8. The historical implementation and fresh-session probe predate this revision.
+
 **Input**: User description: "A4-CR-4 — Teo Salinas, night-shift technician: On nights, with my tinted safety glasses on, the status badges and the overdue highlight on the open repairs list blur together. I have to lean right into the tablet to tell a locked-out press from one that's just open. Reason: a technician who misreads a press's status at a glance can walk to the wrong machine first or misjudge whether a press is under lockout."
 
 ## Context: Current Behaviour (V2 baseline)
@@ -41,7 +43,7 @@ An incoming night-shift technician wearing tinted safety glasses looks at **Open
 
 At a shift handover, the technician can see which repairs have an overdue handover. This cue is separate from the repair status, so a locked-out press with an overdue handover shows both facts on the same row.
 
-**Why this priority**: The overdue highlight is the other half of the "blur together" complaint. An overdue state missed on a locked-out row is one of the zero-tolerance failures in AC-3.
+**Why this priority**: The overdue highlight is the other half of the "blur together" complaint. The AC-3 browser check uses Press 12 to confirm that acknowledging another repair leaves this overdue state visible.
 
 **Independent Test**: Advance the fixture to 06:40. Confirm that both rows show a separate, readable text cue saying the handover is overdue, next to an unchanged repair-status label. Repeat under grayscale.
 
@@ -99,7 +101,7 @@ The larger, higher-contrast labels must not push out or clip the information tec
 - **FR-011**: Each row MUST continue to show the machine name, nickname, line, latest next action, and last shift/person. The next-action text MUST remain readable and MUST NOT shrink below its current size.
 - **FR-012**: Selecting a row MUST continue to open that machine's repair. All existing actions (acknowledge, lock/verify/remove, release, close, report stop) MUST stay reachable through the existing interface.
 - **FR-013**: The change MUST NOT alter repair-status rules, the 30-minute handover deadline, acknowledgment rules, lockout/isolation safeguards, release or closeout rules, or recorded data. All existing domain tests MUST continue to pass unchanged.
-- **FR-014**: The frozen V1 prototype MUST remain byte-for-byte unchanged, so that V1 and V2-with-CR-4 can be compared side by side for AC-3.
+- **FR-014**: The frozen V1 prototype MUST remain byte-for-byte unchanged, to preserve the earlier comparison version. AC-3 compares baseline V2 with the candidate.
 
 ### Key Entities
 
@@ -114,15 +116,15 @@ These restate the change request's acceptance criteria. The design aims for the 
 
 - **SC-001 (AC-1, Label contrast)**: In both fixture states (06:10 and 06:40), the text-to-background contrast of every `Open`, `Locked out`, and overdue-handover label is ≥ 8:1 (target), and never below 7:1 (minimum). Ratios are recorded unrounded, and the lowest ratio is used wherever the background varies.
 - **SC-002 (AC-2, Legible, independent labels)**: Every relevant label is ≥ 16 CSS px (target), and never below 14 CSS px (minimum). Every fixture row passes the grayscale check: text identifies Open/Locked out, and a separate readable overdue cue appears when due. Every row passes the layout check: no clipping, no horizontal scrolling, including the locked-out + overdue row.
-- **SC-003 (AC-3, At-a-glance recognition)**: In the 12-trial timed walkthrough (2 participants × 6 views), with tinted safety glasses under night-shift conditions, all 12 trials are correct within 3 s without moving closer, zooming, or opening the repair (target). The minimum is at least 10 of 12 trials correct within 5 s, and each of those qualifying trials must also be completed without moving closer, zooming, or opening the repair. In addition, across all 12 trials there must be **zero** locked-out rows misidentified as open and **zero** overdue states missed on locked-out rows.
+- **SC-003 (AC-3, Overdue label updates after acknowledgment)**: In Chromium at 768 × 1024 CSS px and 100% zoom, advance the seeded fixture to 06:40. Before acknowledging, Molder 8 shows `Open` and `Handover overdue`, and Press 12 shows `Locked out` and `Handover overdue`. Open Molder 8 and acknowledge the handover with an eligible incoming-shift account. Molder 8 shows `Open` and the positive `Acknowledged` state with no overdue cue. Press 12 still shows `Locked out` and `Handover overdue`. All four row checks must pass at both target and minimum. Use visible row text, save before and after screenshots and assertions, and preserve FR-009 and FR-011–013.
 - **SC-004 (Boundary preservation)**: All existing automated domain tests pass unchanged. A participant can open any repair from its row and find its next action through the existing interface. The frozen V1 checksum check passes.
 
 ## Assumptions
 
 - **Scope**: The required change covers the Open repairs list only. The same repair rows may inherit the improvement under All machines if they share rendering, but this is neither required nor measured there. The repair detail page (including its status badge), the Pending closeout card, and machine history are outside the change and stay as they are.
 - **Overdue wording**: The overdue cue will read "Handover overdue" or an equally explicit phrase. The existing handover label text (e.g. `Not acknowledged`) may be kept alongside it. Domain-level label strings stay unchanged because tests depend on them.
-- **The 768 × 1024 portrait viewport** is the reference layout for AC-1/AC-2. Wider desktop layouts must not regress but are not separately measured.
+- **The 768 × 1024 portrait viewport** is the reference layout for AC-1 through AC-3. Wider desktop layouts must not regress but are not separately measured.
 - **There is no dark/night theme**. The fix is achieved within the existing light theme. Adding a theme is out of scope.
-- **AC-3** is a manual study run by the course team or user on a physical tablet. The implementation can only make it possible to pass; automated checks cover AC-1/AC-2 where feasible (computed size/contrast), and AC-3 is recorded manually.
+- **AC-3** uses browser automation to verify the visible state before and after acknowledgment. It does not measure technician recognition speed or simulate the physical viewing conditions.
 - **Non-overdue labels (design choice, not an acceptance criterion)**: The non-overdue handover labels (`Current shift`, `Awaiting acknowledgment`, `Acknowledged`, `Reacknowledgment required`) and `Awaiting closeout` will use the same larger, higher-contrast treatment, so the row reads consistently and "not overdue" is easy to confirm. Acceptance is still judged only by AC-1 through AC-3.
 - **No branch is created** for this feature, because the user restricted Git use to staging and committing. The spec lives in `specs/001-cr4-status-legibility/`.

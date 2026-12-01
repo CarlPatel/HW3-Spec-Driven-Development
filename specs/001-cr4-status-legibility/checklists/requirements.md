@@ -33,4 +33,4 @@
 
 - CSS px, WCAG contrast ratios and Chromium DevTools appear in the spec because they are the measurement instruments defined by the change request's acceptance criteria (AC-1/AC-2). They are not implementation choices.
 - The "Context: Current Behaviour" section records measured V2 baseline values (4.89:1 and 5.33:1 contrast, 9 px labels). Its purpose is to justify the change and enable before/after comparison, not to prescribe a solution.
-- AC-3 (timed tablet walkthrough) cannot be verified by the implementation alone. It is captured as SC-003 for the manual study.
+- The December 1 revision of AC-3 (SC-003) uses an automated browser check of both rows before and after acknowledging Molder 8. Each team member records their own run in Step 5.

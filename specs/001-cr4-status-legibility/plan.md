@@ -11,7 +11,7 @@ On the Open repairs list, each repair row will show two separate, large, high-co
 - a **repair-status label**: `Open`, `Locked out`, or `Awaiting closeout`;
 - a **handover label**, which reads `Handover overdue · Not acknowledged` when the handover is overdue and `Handover: <existing label>` otherwise.
 
-The change is presentation only. Status, handover and isolation rules in `frontend/domain.js` stay untouched. A small pure helper decides the label text and variant, and unit tests cover it. Browser checks at 06:10 and 06:40 measure AC-1 and AC-2 on the current V2 (baseline) and on the candidate. AC-3, the physical tablet test, is left for Step 5.
+The change is presentation only. Status, handover and isolation rules in `frontend/domain.js` stay untouched. A small pure helper decides the label text and variant, and unit tests cover it. Browser checks at 06:10 and 06:40 measure AC-1 and AC-2 on the current V2 (baseline) and on the candidate. The December 1 AC-3 revision specifies an automated browser check of SC-003 for Step 5.
 
 ## Technical Context
 
@@ -128,7 +128,7 @@ The row's full-width select button and its `data-action="select"` binding are un
    - the baseline vs candidate measurement tables;
    - grayscale screenshot paths;
    - pass/fail per AC-1 and AC-2 at minimum and target level;
-   - AC-3 marked "pending: Step 5 physical tablet test", plus a ready-to-use recording table for the 12 trials.
+   - a Step 5 recording table for the revised AC-3 browser assertions.
 8. **Stage and commit**: spec, checklist, plan, verification, code and tests in one commit on the current branch. `.specify/feature.json` is included so that later spec-kit commands can find the feature.
 
 ## Verification
@@ -172,11 +172,9 @@ In each state, for each Open repairs row, the script records:
 - Save them to `specs/001-cr4-status-legibility/verification/` (four PNGs) for manual review that `Open`, `Locked out` and the overdue cue read from text alone.
 - The same screenshots support the Step 5 setup.
 
-**Detail-page spot check (scope boundary)**: In state B, select Press 12 and confirm that the existing Handover card and acknowledge action are unchanged. Acknowledge as Maya (Day technician), then confirm that the row's overdue label clears and `Handover: Acknowledged` appears (spec US2 scenario 4).
+### AC-3 browser verification (December 1 revision)
 
-### AC-3 (out of scope for this step)
-
-The physical-tablet timed walkthrough happens in Step 5. `verification.md` will only provide the recording template (trial, version, named press, answer, time, aids used, and environment fields), and the browser checks above confirm that the fixture renders as expected for that study.
+Use the same Chromium setup and seeded data. At 06:40, assert the visible repair and overdue text in both rows. Open Molder 8 with an eligible incoming-shift technician account and select **Acknowledge handover**. Assert that Molder 8 now shows its positive acknowledged state without the overdue cue and that Press 12 still shows both locked out and overdue. Use the same assertions on baseline V2 and the candidate. Save the visible text, pass/fail output, and before and after screenshots in the Step 5 evidence. All four row checks must pass. The former timed tablet criterion was used during the initial evaluation and is recorded in the group evidence.
 
 ## Project Structure
 
