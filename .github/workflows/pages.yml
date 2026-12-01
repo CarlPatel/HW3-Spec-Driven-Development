@@ -1,4 +1,4 @@
-name: Publish V1 and V2 to GitHub Pages
+name: Publish Pressroom prototypes to GitHub Pages
 
 on:
   push:
@@ -17,14 +17,21 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
+      - name: Check out the selected Discarded prototype
+        uses: actions/checkout@v6
+        with:
+          # Tested revision of a4-discarded-carlpatel.
+          ref: 5df0caecb7a1c6b943a6b158f2d31c2f0b1373a2
+          path: pages-source-v3
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
       - name: Check acceptance rules
         run: npm test
       - name: Build static application
-        run: npm run build
-      - name: Package both prototype versions
+        run: npm run build -- pages-source-v3/frontend
+      - name: Package all prototype versions
         run: node scripts/prepare-pages.mjs
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4

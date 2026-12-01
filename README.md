@@ -13,7 +13,7 @@
 | 4. Prototype V2 | [Open V2](https://carlpatel.github.io/HW3-Spec-Driven-Development/v2/) |
 | 5. Requirements Analysis and Learning Log | [learning-log.md](learning-log.md) — requirements selection, relationships, V1 evaluation, revisions and reflection |
 
-[Compare both deployed prototypes](https://carlpatel.github.io/HW3-Spec-Driven-Development/).
+[Compare the prototypes](https://carlpatel.github.io/HW3-Spec-Driven-Development/) or [open Prototype V3](https://carlpatel.github.io/HW3-Spec-Driven-Development/v3/), built from the [selected Discarded revision](https://github.com/CarlPatel/HW3-Spec-Driven-Development/tree/5df0caecb7a1c6b943a6b158f2d31c2f0b1373a2).
 All submission artifacts are present on this default branch. V2 descends from V1;
 the original version refs and frozen V1 application remain preserved.
 
