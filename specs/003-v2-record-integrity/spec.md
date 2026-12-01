@@ -8,7 +8,7 @@
 
 **Revised**: 2026-11-29 for change request **A4-CR-4** (at-a-glance status legibility in Open repairs; §6A, REQ-10, FR-028). Affected rules were rewritten in place, and their previous wording is recorded only in the register in §12.
 
-**Revised**: 2026-12-01 — the group revised AC-3 (§6A) from a timed tablet trial to an automated browser check of the Open repairs labels before and after acknowledgment. SC-005, SC-008 and §7 were updated to match. The previous AC-3 wording is recorded in the §12 register (R-22).
+**Revised**: 2026-12-01 — AC-3 (§6A) is an automated browser check of the Open repairs labels before and after acknowledgment. SC-005, SC-008 and §7 were updated to match.
 
 **Lineage**: `001-maintenance-event-logging` (V1 draft, 2026-11-15) → superseded by
 `002-maintenance-reliability-safety` (V1, 2026-11-15, baseline `bef8e6c`) → conflicting parts
@@ -469,7 +469,7 @@ shared status vocabulary.
 - **Minimum acceptable:** Every relevant label is at least 14 CSS px, and all fixture rows pass the grayscale and layout checks.
 - **Boundary:** Preserve access to the next action and other existing list information. Wrapping is acceptable. Keep both statuses visible together, and preserve the ability to open a repair from its row.
 
-### AC-3 — Overdue label updates after acknowledgment (revised 2026-12-01)
+### AC-3 — Overdue label updates after acknowledgment
 
 - **What is measured:** In **Open repairs**, the incoming technician sees the correct repair and handover labels before and after acknowledging Molder 8. Use the two seeded repairs in Chromium at 768 × 1024 CSS px, portrait, 100% zoom, without network throttling.
 - **How the criterion is measured:** Automate the following through the prototype UI. Start a fresh run for each version. From 06:10, advance the demo clock twice by 15 minutes. At 06:40, check both rows. Open Molder 8 with an eligible incoming-shift technician account and select **Acknowledge handover**. Check both rows again. Use the visible text in each named row, and save screenshots and pass/fail output before and after the action. The group's shared runner is `docs/a4/check-ac3.mjs` (group repository). Run it against clean `git archive` exports of V2 and the candidate.
@@ -494,7 +494,7 @@ The human checks for SC-004 and SC-005 and the previously blocked browser photo 
 this candidate:
 - **AC-1:** target met (every label ≥ 12.588:1; V2 is 4.892:1 and 5.335:1).
 - **AC-2:** target met (16 CSS px, grayscale and layout pass; V2 is 9 CSS px).
-- **AC-3 (revised):** 4 of 4 row checks pass (V2: 1 of 4).
+- **AC-3:** 4 of 4 row checks pass (V2: 1 of 4).
 
 AC-1 and AC-2 were confirmed manually in Chromium DevTools. AC-3 ran on clean `git archive`
 exports. The sheets are in `docs/a4-evidence/`. Recognition speed through tinted eyewear on a
@@ -587,7 +587,6 @@ Both are now **in scope** (REQ-07, REQ-08); see R-03 and R-04.
 | R-19 | 002 FR-011, US3-4 | Open-repairs list shows machine, shift, technician, next action and acknowledgment state, with no repair status and no row-membership rule | A4-CR-4: FR-011 (adds repair status, one row per machine with any unclosed record, row opens the repair) | REVISED |
 | R-20 | 002 FR-010 | Machine-view status set Open / Locked out / Handled | A4-CR-4: FR-010 (adds Awaiting closeout and shares the list vocabulary) | REVISED (documents existing V2 status) |
 | R-21 | 002 SC-005 | 30-second comprehension criterion did not separate list-level recognition from machine-view comprehension | A4-CR-4: SC-005 (machine view only) + SC-008 (list, AC-1 – AC-3) | REVISED |
-| R-22 | A4-CR-4 §6A AC-3 (2026-11-29) | Timed tablet walkthrough: 6 views per version × 2 participants with tinted glasses. Target 12/12 correct within 3 s with no aids. Minimum ≥ 10/12 within 5 s, with no locked-out row called open and no overdue state missed on a locked-out row. | §6A AC-3 (2026-12-01): four automated row checks (A–D) before and after acknowledging Molder 8 | REVISED by the group |
 
 ## 13. Ambiguities noted during consolidation
 

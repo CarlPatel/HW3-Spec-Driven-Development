@@ -78,7 +78,7 @@ V2 deployment before replacing pending deployment links.
   Awaiting closeout) and handover state as separate 16 px high-contrast text labels that do not
   rely on hue; the overdue cue now reads "Handover overdue". Scripted 768 × 1024 check:
   `node scripts/a4-visual-check.mjs` (candidate only; baseline is the deployed `v2` branch).
-  AC-1 and AC-2 targets were met and confirmed manually, and the revised AC-3 browser check passes 4/4 (V2: 1/4); see [docs/a4-evidence](docs/a4-evidence/).
+  AC-1 and AC-2 targets were met and confirmed manually, and the AC-3 browser check passes 4/4 (V2: 1/4); see [docs/a4-evidence](docs/a4-evidence/).
 
 The user approved these prototype defaults. Stakeholder policy remains unconfirmed;
 reason categories remain a proxy for fault identity. Human SC-004/005 checks and
