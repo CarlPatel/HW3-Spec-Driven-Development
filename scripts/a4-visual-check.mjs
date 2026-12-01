@@ -149,7 +149,7 @@ try {
 
   const md = ['# A4-CR-4 scripted visual check (candidate only)', '',
     `Generated ${report.generatedAt} by \`node scripts/a4-visual-check.mjs\`. Browser: ${report.browser}. Viewport 768 × 1024 CSS px, DPR 1, zoom 100%.`, '',
-    `> ${report.baselineNote}`, '> Script evidence only. AC-1 and AC-2 still require the manual DevTools inspection in spec §6A; AC-3 requires the human tablet walkthrough.', '',
+    `> ${report.baselineNote}`, '> Script evidence only. AC-1 and AC-2 still require the manual DevTools inspection in spec §6A; AC-3 is the revised browser check (group runner docs/a4/check-ac3.mjs).', '',
     '| State | Machine | Label | Text | Font px | Weight | Text colour | Effective background | Contrast | Clipped | In viewport |', '|---|---|---|---|---|---|---|---|---|---|---|'];
   for (const [key, m] of Object.entries(report.states)) for (const row of m.rows) for (const k of ['status', 'handover']) {
     const l = row[k]; if (l) md.push(`| ${key.slice(0, 2)}:${key.slice(2)} | ${row.machine} | ${k} | ${l.text} | ${l.fontSizePx} | ${l.fontWeight} | ${l.color} | ${l.background} | ${l.contrast}:1 | ${l.clipped ? 'yes' : 'no'} | ${l.inViewport ? 'yes' : 'no'} |`);

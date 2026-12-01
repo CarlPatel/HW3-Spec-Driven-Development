@@ -3,7 +3,7 @@
 Generated 2026-11-29T23:53:03.780Z by `node scripts/a4-visual-check.mjs`. Browser: Chrome/158.0.8127.38. Viewport 768 × 1024 CSS px, DPR 1, zoom 100%.
 
 > Baseline values are not measured here; they come from the group's shared V2 baseline (separately deployed v2 branch).
-> Script evidence only. AC-1 and AC-2 still require the manual DevTools inspection in spec §6A; AC-3 requires the human tablet walkthrough.
+> Script evidence only. AC-1 and AC-2 still require the manual DevTools inspection in spec §6A; AC-3 is the revised browser check (group runner docs/a4/check-ac3.mjs).
 
 | State | Machine | Label | Text | Font px | Weight | Text colour | Effective background | Contrast | Clipped | In viewport |
 |---|---|---|---|---|---|---|---|---|---|---|

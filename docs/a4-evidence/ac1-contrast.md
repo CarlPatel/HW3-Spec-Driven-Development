@@ -1,6 +1,6 @@
 # AC-1 — Label contrast (manual recording sheet)
 
-Spec: [§6A AC-1](../../specs/003-v2-record-integrity/spec.md). Status: **MEASURED 2026-12-01 (Step 5).** Every candidate label meets the 8:1 target; the V2 baseline fails the 7:1 minimum. Measured by a scripted Chromium check that the member ran with an assistant, using computed styles at the §6A setup. The member's own DevTools confirmation is recorded separately in the group evidence file.
+Spec: [§6A AC-1](../../specs/003-v2-record-integrity/spec.md). Status: **MEASURED 2026-12-01 (Step 5).** Every candidate label meets the 8:1 target; the V2 baseline fails the 7:1 minimum. Measured by a scripted Chromium check that the member ran with an assistant, using computed styles at the §6A setup. The member then confirmed these values personally in Chromium DevTools (2026-12-01).
 
 **Setup (§6A):** Chromium, 100% zoom, 768 × 1024 CSS px portrait. Use a fresh session with seeded
 records and select **Open repairs**. Measure at 06:10, then click **+15 min** twice to reach 06:40.
@@ -10,8 +10,7 @@ contrast. If the background varies, use the lowest ratio under the text. **Recor
 
 **Thresholds:** target 8:1 · minimum acceptable 7:1.
 
-**Baseline:** values for V2 come from the group's shared V2 baseline (the separately deployed `v2`
-branch). They are not measured in this repository.
+**Baseline:** the V2 rows below were measured on the `v2` frontend (identical to the deployed `v2` branch) with the same setup, on 2026-12-01.
 
 | State | Machine | Label | Version | Computed text colour | Effective background | Ratio (unrounded) | ≥ 7:1 | ≥ 8:1 | Inspector / date |
 |---|---|---|---|---|---|---|---|---|---|
@@ -24,7 +23,7 @@ branch). They are not measured in this repository.
 | 06:10 / 06:40 | Molder 8, Press 12 | Open / Locked out | V2 baseline (`v2` frontend) | rgb(137, 96, 29) | rgb(251, 239, 209) | 4.892:1 | No | No | Step 5 scripted check, 2026-12-01 |
 | 06:40 | Molder 8, Press 12 | Not acknowledged (V2's overdue label) | V2 baseline (`v2` frontend) | rgb(153, 67, 33) | rgb(248, 227, 215) | 5.335:1 | No | No | Step 5 scripted check, 2026-12-01 |
 
-### Script reference (cross-check only, not the AC-1 measurement)
+### Script reference (earlier candidate-only run; consistent with the measurements above)
 
 From [visual-check.md](visual-check.md), produced by `node scripts/a4-visual-check.mjs` on the candidate:
 

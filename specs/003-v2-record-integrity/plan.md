@@ -77,7 +77,7 @@ isolation are derived (FR-028 closing paragraph).
    the group deploys separately. This repository adds no baseline copy, and `scripts/build.mjs`
    and the comparison index are unchanged. (Checksums computed in this `core.autocrlf=true`
    Windows checkout would not match a Linux CI checkout and would break the Pages build.)
-   Baseline values for AC-1–AC-3 come from the group's shared V2 baseline measurements.
+   Baseline values for AC-1–AC-3 were measured on a clean export of the `v2` branch (2026-12-01).
 
 ## Verification design
 - **Unit (automated, `npm test`)**:
@@ -102,9 +102,10 @@ isolation are derived (FR-028 closing paragraph).
   - Output goes to `docs/a4-evidence/`.
 - **Manual AC-1 / AC-2** in Chromium DevTools at 768 × 1024, following §6A exactly, recorded
   unrounded in `docs/a4-evidence/`. The scripted results are cross-checked, not substituted.
-- **AC-3 (human)**: prepare the protocol, view set, randomized trial-order sheet and recording
-  template. The timed tablet walkthrough with two participants wearing tinted glasses cannot be
-  run by the agent. It stays **outstanding** and is not marked satisfied.
+- **AC-3 (revised 2026-12-01)**: automated browser check of rows A–D before and after
+  acknowledging Molder 8, run with the group runner `docs/a4/check-ac3.mjs` against clean
+  `git archive` exports of `v2` and the candidate. (The earlier timed tablet walkthrough was
+  replaced by the group and not run.)
 - **Regression**: all existing domain tests pass. US5-4 confirms the handover and release
   workflow is reachable and unchanged. `npm run build` is run and its result is reported
   as-is. On this Windows checkout it fails with "Frozen V1 changed: index.html", because

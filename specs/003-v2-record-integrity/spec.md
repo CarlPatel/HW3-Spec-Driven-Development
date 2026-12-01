@@ -8,6 +8,8 @@
 
 **Revised**: 2026-11-29 for change request **A4-CR-4** (at-a-glance status legibility in Open repairs; §6A, REQ-10, FR-028). Affected rules were rewritten in place, and their previous wording is recorded only in the register in §12.
 
+**Revised**: 2026-12-01 — the group revised AC-3 (§6A) from a timed tablet trial to an automated browser check of the Open repairs labels before and after acknowledgment. SC-005, SC-008 and §7 were updated to match. The previous AC-3 wording is recorded in the §12 register (R-22).
+
 **Lineage**: `001-maintenance-event-logging` (V1 draft, 2026-11-15) → superseded by
 `002-maintenance-reliability-safety` (V1, 2026-11-15, baseline `bef8e6c`) → conflicting parts
 superseded by `003-v2-record-integrity` (V2, 2026-11-18, findings F-01–F-05). The 001 and 002
@@ -426,10 +428,10 @@ model and are not decided in this sprint. `[002]`
 - **SC-002 (REQ-02)** `[001]`: In 100% of demo scenarios, displayed downtime equals the whole minutes between stop and first good part.
 - **SC-003 (REQ-03)** `[001]`: 100% of closed events have reason code, stop time and first-good-part time. Angela's one-year target is ≥ 95% (T2-L77); the prototype enforces it for every closure.
 - **SC-004 (REQ-04)** `[001]`: A technician adds a repair entry with a next action in under 30 seconds, typing no more than one short line. *(Human check outstanding.)*
-- **SC-005 (REQ-05, REQ-07)** `[A4-CR-4]`: After opening the machine, an incoming technician who did not do the work states the next action and who last worked on the repair within 30 seconds, without asking anyone, and acknowledges with one tap. Recognizing the repair status and overdue-handover status from the Open repairs list, before opening anything, is measured by SC-008 (AC-3). *(Human check outstanding.)*
+- **SC-005 (REQ-05, REQ-07)** `[A4-CR-4]`: After opening the machine, an incoming technician who did not do the work states the next action and who last worked on the repair within 30 seconds, without asking anyone, and acknowledges with one tap. The repair and overdue-handover labels shown in the Open repairs list, before opening anything, are covered by SC-008 (AC-1 – AC-3). *(Human check outstanding.)*
 - **SC-006 (REQ-06, REQ-09)** `[002]`: 0 events can be confirmed producing or closed while a lock is applied or release is unauthorized, and 0 handovers are acknowledged with an unverified lock. *(001 said "0 machines" and did not cover handover; see R-07.)*
 - **SC-007 (REQ-08)** `[002]`: In the demo data, every closed event ends in exactly one verification state. *(002 named the states Awaiting verification, Verified and Reopened. Under FR-027, "Awaiting verification" now covers the Awaiting closeout, Awaiting evidence and No-matching-recurrence labels; see A-2 in §13.)*
-- **SC-008 (REQ-10)** `[A4-CR-4]`: Open repairs meets at least the **Minimum acceptable** level of each of AC-1, AC-2 and AC-3 in §6A, on both fixture states. The **Target** levels are the design goal. *(Manual and human checks outstanding.)*
+- **SC-008 (REQ-10)** `[A4-CR-4]`: Open repairs meets at least the **Minimum acceptable** level of each of AC-1 and AC-2 in §6A on both fixture states, and passes all four AC-3 row checks. The **Target** levels are the design goal. *(Status in §7.)*
 
 ## 6A. Quality requirement for change request A4-CR-4 `[A4-CR-4]`
 
@@ -449,7 +451,7 @@ shared status vocabulary.
 ### Shared test setup
 
 - Load a fresh V2 or candidate session, keep the seeded records, and select **Open repairs**. At the default demo time (06:10), Molder 8 is **Open** and Press 12 is **Locked out**, with neither overdue. Advance 15 minutes twice to 06:40. Both records should now be overdue, with their repair statuses unchanged. Treat this as a repeatable simulator fixture for a shift handover.
-- For visual inspection use Chromium, 100% page zoom, and a 768 × 1024 CSS-pixel portrait viewport. Use the same browser, viewport, zoom, and fixture on both versions. Load the page before testing and use the built-in records without network throttling. For AC-3 use the same physical tablet, habitual glasses, brightness, ambient lighting, and viewing distance for both versions.
+- For visual inspection use Chromium, 100% page zoom, and a 768 × 1024 CSS-pixel portrait viewport. Use the same browser, viewport, zoom, and fixture on both versions. Load the page before testing and use the built-in records without network throttling.
 
 ### AC-1 — Label contrast
 
@@ -467,20 +469,36 @@ shared status vocabulary.
 - **Minimum acceptable:** Every relevant label is at least 14 CSS px, and all fixture rows pass the grayscale and layout checks.
 - **Boundary:** Preserve access to the next action and other existing list information. Wrapping is acceptable. Keep both statuses visible together, and preserve the ability to open a repair from its row.
 
-### AC-3 — At-a-glance recognition on a tablet
+### AC-3 — Overdue label updates after acknowledgment (revised 2026-12-01)
 
-- **What is measured:** Correct recognition and time to state both the repair and overdue status for one named machine on each trial, with tinted safety glasses and representative night-shift viewing conditions.
-- **How the criterion is measured:** Manual timed walkthrough. Prepare six full-size list views per version using the fixture, balancing named presses and including both overdue and non-overdue rows. Include Press 12 in its locked-out and overdue state. Randomize trial order and alternate version order across two participants acting as incoming technicians. For each trial, name the press before revealing the list, start timing on reveal, and stop when the participant has stated both statuses. Record the answer, elapsed time, and whether the participant moves closer, zooms, or opens the repair. Keep both seeded rows in the starting viewport. Record tablet, browser, brightness, lighting, eyewear, and starting viewing distance.
-- **Target:** All 12 trials are correct within 3 seconds without moving closer, zooming, or opening the repair.
-- **Minimum acceptable:** At least 10 of 12 trials are correct within 5 seconds without those aids, with zero locked-out rows misidentified as open and zero overdue states missed on locked-out rows.
-- **Boundary:** Preserve the existing handover and release workflow. A participant can still open the full repair and find the next action through the existing interface.
+- **What is measured:** In **Open repairs**, the incoming technician sees the correct repair and handover labels before and after acknowledging Molder 8. Use the two seeded repairs in Chromium at 768 × 1024 CSS px, portrait, 100% zoom, without network throttling.
+- **How the criterion is measured:** Automate the following through the prototype UI. Start a fresh run for each version. From 06:10, advance the demo clock twice by 15 minutes. At 06:40, check both rows. Open Molder 8 with an eligible incoming-shift technician account and select **Acknowledge handover**. Check both rows again. Use the visible text in each named row, and save screenshots and pass/fail output before and after the action. The group's shared runner is `docs/a4/check-ac3.mjs` (group repository). Run it against clean `git archive` exports of V2 and the candidate.
+- **Target and minimum acceptable:** All four row checks below pass. An explicit overdue cue may include other wording as long as it contains **Handover overdue**. An **Acknowledged** check must match the positive state, not a substring of **Not acknowledged**.
+- **Boundary:** Preserve the existing deadline, acknowledgment and isolation rules, clickable repair rows, readable next-action text, and unclipped labels. Checking the status uses only the list. Opening Molder 8 performs the existing acknowledgment action.
+
+| Check | Point in the scenario | Row | Expected text |
+| --- | --- | --- | --- |
+| A | Before acknowledgment | Molder 8 | **Open** and **Handover overdue** |
+| B | Before acknowledgment | Press 12 | **Locked out** and **Handover overdue** |
+| C | After acknowledging Molder 8 | Molder 8 | **Open** and **Acknowledged**, with no overdue cue |
+| D | After acknowledging Molder 8 | Press 12 | **Locked out** and **Handover overdue** |
+
+AC-3 verifies the state shown in the browser. Recognition speed and readability through specific
+eyewear on a physical tablet are **not** verified by AC-1 – AC-3, and representative tablet
+usability remains open.
 
 ## 7. Validation status `[003]`
 
 The human checks for SC-004 and SC-005 and the previously blocked browser photo check are
-**not** silently marked satisfied. `[A4-CR-4]` SC-008 is likewise outstanding: the AC-1 and AC-2
-manual inspections and the AC-3 tablet walkthrough with two participants must be run and recorded
-for both V2 and the candidate before REQ-10 is claimed as met. Source applicability, real verifier and remover authority,
+**not** silently marked satisfied. `[A4-CR-4]` SC-008 status (2026-12-01), measured on both V2 and
+this candidate:
+- **AC-1:** target met (every label ≥ 12.588:1; V2 is 4.892:1 and 5.335:1).
+- **AC-2:** target met (16 CSS px, grayscale and layout pass; V2 is 9 CSS px).
+- **AC-3 (revised):** 4 of 4 row checks pass (V2: 1 of 4).
+
+AC-1 and AC-2 were confirmed manually in Chromium DevTools. AC-3 ran on clean `git archive`
+exports. The sheets are in `docs/a4-evidence/`. Recognition speed through tinted eyewear on a
+physical tablet stays unverified. Source applicability, real verifier and remover authority,
 fault identity, time corrections and actual operating evidence still need stakeholder
 confirmation.
 
@@ -569,6 +587,7 @@ Both are now **in scope** (REQ-07, REQ-08); see R-03 and R-04.
 | R-19 | 002 FR-011, US3-4 | Open-repairs list shows machine, shift, technician, next action and acknowledgment state, with no repair status and no row-membership rule | A4-CR-4: FR-011 (adds repair status, one row per machine with any unclosed record, row opens the repair) | REVISED |
 | R-20 | 002 FR-010 | Machine-view status set Open / Locked out / Handled | A4-CR-4: FR-010 (adds Awaiting closeout and shares the list vocabulary) | REVISED (documents existing V2 status) |
 | R-21 | 002 SC-005 | 30-second comprehension criterion did not separate list-level recognition from machine-view comprehension | A4-CR-4: SC-005 (machine view only) + SC-008 (list, AC-1 – AC-3) | REVISED |
+| R-22 | A4-CR-4 §6A AC-3 (2026-11-29) | Timed tablet walkthrough: 6 views per version × 2 participants with tinted glasses. Target 12/12 correct within 3 s with no aids. Minimum ≥ 10/12 within 5 s, with no locked-out row called open and no overdue state missed on a locked-out row. | §6A AC-3 (2026-12-01): four automated row checks (A–D) before and after acknowledging Molder 8 | REVISED by the group |
 
 ## 13. Ambiguities noted during consolidation
 

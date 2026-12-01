@@ -28,8 +28,9 @@ mock apps. Reset/reload restores demo records; no push or deployment is performe
    "Locked out", each with a separate acknowledgment label. Press +15 min twice (06:40): both
    rows add "Handover overdue" while keeping their status; tapping Press 12 opens the full repair.
    Scripted check at 768 × 1024: `node scripts/a4-visual-check.mjs` (Node 22+, local Chrome;
-   candidate only — baseline values come from the group's deployed `v2` branch). Manual AC-1/AC-2
-   and the AC-3 tablet walkthrough use the sheets in docs/a4-evidence/.
+   candidate only — baseline values come from the group's deployed `v2` branch). 
+   Manual AC-1/AC-2 results are in docs/a4-evidence/; the revised AC-3 browser check uses the
+   group runner docs/a4/check-ac3.mjs.
 
 Note: on a Windows checkout with core.autocrlf=true, `npm run build`/`npm start` stop with
 "Frozen V1 changed" (CRLF line endings); this is environmental — see docs/a4-evidence/regression.md.

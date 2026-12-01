@@ -1,4 +1,6 @@
-# AC-3 — At-a-glance recognition on a tablet (protocol and recording sheet)
+> **HISTORICAL — SUPERSEDED (2026-12-01).** The group replaced this timed tablet protocol with the revised AC-3 browser check in [spec §6A](../../specs/003-v2-record-integrity/spec.md). It was never run on this branch. Revised AC-3 result: candidate 4/4, V2 1/4 (see the group evidence file `docs/a4/evidence-living.md`).
+
+# AC-3 — At-a-glance recognition on a tablet (original protocol and recording sheet)
 
 Spec: [§6A AC-3](../../specs/003-v2-record-integrity/spec.md). Status: **NOT PERFORMED.** This
 needs two human participants on a physical tablet and cannot be run by the agent. No result is
