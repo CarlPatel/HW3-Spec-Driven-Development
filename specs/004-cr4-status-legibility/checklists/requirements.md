@@ -35,4 +35,4 @@
   measurement method in the user-supplied acceptance criteria (AC-1–AC-3). They are not
   implementation choices.
 - Delta-only spec: existing behavior is referenced by FR/REQ ID from frozen specs 002/003, not restated.
-- SC-403 (human timed trials) cannot be verified by the agent; it must stay open until trials are run.
+- SC-403 uses the revised Chromium check. Save the JSON and before/after screenshots for both revisions.

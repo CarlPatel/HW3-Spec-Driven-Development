@@ -22,13 +22,13 @@ Status values, the overdue rule (FR-025) and all gates are untouched. To support
 
 **Storage**: In-memory mock state; resets on reload (Constitution III). No change.
 
-**Testing**: `node --test tests/*.test.js` (existing domain tests), plus a new `tests/cr4-legibility.test.js`. Manual DevTools and grayscale checks follow [quickstart.md](quickstart.md). The human timed study (SC-403) is out of agent reach.
+**Testing**: `node --test tests/*.test.js` (existing domain tests), plus a new `tests/cr4-legibility.test.js`. Manual DevTools and grayscale checks follow [quickstart.md](quickstart.md). Revised SC-403 uses the shared browser check against clean V2 and candidate exports.
 
 **Target Platform**: Chromium on a shared tablet; reference viewport 768 × 1024 CSS px portrait, 100% zoom.
 
 **Project Type**: Single-page static web prototype (`frontend/`), with a build that assembles a version-comparison site (`scripts/build.mjs`).
 
-**Performance Goals**: N/A. Recognition time is a human outcome (SC-403: ≤ 3 s target, ≤ 5 s minimum).
+**Performance Goals**: N/A. Revised SC-403 checks the visible label state before and after acknowledgment.
 
 **Constraints**:
 - Contrast: ≥ 7:1 minimum, ≥ 8:1 target.
@@ -66,7 +66,7 @@ specs/004-cr4-status-legibility/
 ├── plan.md              # this file
 ├── research.md          # Phase 0
 ├── data-model.md        # Phase 1 (presentation model only; no new data)
-├── quickstart.md        # Phase 1 validation guide (fixture, DevTools, grayscale, timed trials)
+├── quickstart.md        # Phase 1 validation guide (fixture, DevTools, grayscale, acknowledgment browser check)
 ├── contracts/ui.md      # Phase 1 list-row contract
 ├── checklists/requirements.md
 └── tasks.md             # /speckit-tasks (not created here)

@@ -41,9 +41,15 @@ Result against spec: SC-401 target (≥ 8:1) met; SC-402 target (≥ 16 px, gray
 headless Chrome. A person should still repeat the DevTools check in desktop Chromium per quickstart
 before final sign-off.
 
-## AC-3 / SC-403 timed recognition — **NOT RUN**
+## AC-3 / SC-403 — overdue label updates after acknowledgment
 
-Must be run by people on the physical tablet; do not claim SC-403 until this table is filled.
+On December 2, 2026, Codex ran the [shared Chromium check](https://github.com/CarlPatel/HW3-Spec-Driven-Development/blob/11f5731def28790e3fd3b9162a006956b9b756b1/docs/a4/check-ac3.mjs) on clean exports of V2 (`5d686de`) and the accumulated candidate (`27ef705`) in Chromium 158.0.8127.107 at 768 × 1024 CSS px and 100% zoom. V2 passed **1/4** (exit 1). It showed **Not acknowledged** on overdue rows and passed the positive **Acknowledged** check for Molder 8. The candidate passed **4/4** (exit 0). Molder 8 switched to **Acknowledged** and Press 12 stayed **Locked out / Handover overdue**.
+
+The group evidence file `docs/a4/evidence-accumulated.md` links the new assertion JSON, screenshots, and packaging checks.
+
+## Historical check — original timed recognition template
+
+Blank template from the original procedure. The current AC-3 uses the browser verification above.
 
 Conditions: tablet ____ · browser ____ · brightness ____ · ambient lighting ____ · eyewear ____ · starting distance ____
 

@@ -136,8 +136,7 @@ description: "Task list for CR-4 status legibility"
 - [X] T019 [P] Create `docs/cr4-change-map.md` with these contents:
   - An FR-028/029/030 ↔ REQ-05/07 ↔ goal ↔ code location ↔ test/check map.
   - The AC-1/AC-2 measurement table filled from T018, with V2 vs candidate and unrounded ratios.
-  - An empty AC-3/SC-403 trial table (12 rows, with columns for participant, version, press, answer, time, aids, conditions) marked **NOT RUN**.
-  - A note that SC-403 must not be claimed until the human trials are run.
+  - Revised AC-3/SC-403 browser results, including the four visible label checks and the V2/candidate comparison.
 - [X] T020 [P] Add a one-line pointer to CR-4 in `docs/implementation-map.md`. Do not touch the root `traceability.md`, which is user-supplied and immutable.
 - [X] T021 Mark completed tasks `[X]` in this file. Then stage the changed files explicitly by path (`frontend/`, `versions/v2/`, `scripts/`, `tests/cr4-legibility.test.js`, `docs/`, `specs/004-cr4-status-legibility/`, `.specify/feature.json`) and commit on the current branch with a message referencing A4-CR-4 and FR-028–030. Do not push.
 
@@ -172,5 +171,5 @@ description: "Task list for CR-4 status legibility"
 | FR-029 | T005, T011, T013, T014 |
 | FR-030 / SC-401 / SC-402 | T008, T012, T009, T013, T016, T018 |
 | NC-1 to NC-4 / SC-404 | T005 (no rule change), T011 (machine-view label), T015, T017 |
-| SC-403 (human) | T019 (template only, NOT RUN) |
+| SC-403 | T019 (shared Chromium runner and clean-export results) |
 | Comparison setup | T001–T004 |

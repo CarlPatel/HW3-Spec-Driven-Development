@@ -34,17 +34,15 @@ Expected labels are listed in [data-model.md](data-model.md).
 4. Check that `document.documentElement.scrollWidth <= innerWidth`.
 5. Tap each row and confirm that the repair opens. Confirm that the next action is visible on the row.
 
-## AC-3 / SC-403 — timed recognition (human; agent cannot run)
+## AC-3 / SC-403 — overdue label updates after acknowledgment
 
-Follow the spec's SC-403 protocol:
+Follow the [revised team AC-3](https://github.com/CarlPatel/HW3-Spec-Driven-Development/blob/11f5731def28790e3fd3b9162a006956b9b756b1/docs/a4/quality-requirement.md#ac-3--overdue-label-updates-after-acknowledgment). Export `5d686de` and the candidate commit into separate empty directories with `git -c core.autocrlf=false archive`. Against each export, run the [shared Chromium runner](https://github.com/CarlPatel/HW3-Spec-Driven-Development/blob/11f5731def28790e3fd3b9162a006956b9b756b1/docs/a4/check-ac3.mjs) from the team checkout.
 
-- 6 views per version
-- 2 participants
-- randomized, counterbalanced order
-- Press 12 locked out and overdue included
-- tinted safety glasses
+```sh
+node /path/to/team/docs/a4/check-ac3.mjs /path/to/export/frontend /path/to/output REVISION
+```
 
-Record the results in `docs/cr4-change-map.md` (measurement table). Do not mark SC-403 as passed until the trials have actually been run.
+Install Playwright where the runner can import it, or point `PLAYWRIGHT_MODULE_PATH` at its absolute module path. Set `CHROME_PATH` to the Chrome executable when using an installed browser. Use the JSON and before/after screenshots to compare all four assertions. Exit 0 means all four pass. Exit 1 with a JSON report means at least one assertion failed.
 
 ## Regression
 
