@@ -3,6 +3,7 @@
 - **Member:** Timothy Zhang
 - **Mode:** Accumulated changes (flow-forward)
 - **Branch:** [`a4-accumulated-timothy`](https://github.com/CarlPatel/HW3-Spec-Driven-Development/tree/a4-accumulated-timothy). Starting point `816cdef` (from `v2` at `5d686de`). Candidate commit `27ef705`.
+- **December 2 clean-export check:** Codex ran the shared runner against V2 `5d686de` and candidate `27ef705`, using macOS 26.6.2 (arm64), Node v23.7.0, npm 10.9.2, Playwright Core 1.56.1, and Google Chrome 158.0.8127.107. Browser setup was 768 × 1024 CSS px, scale 1, and 100% zoom. Both exports used `git -c core.autocrlf=false archive`. The revised run matches the supplemental comparison.
 - **Claude Code model:**
   - Step 4 implementation session (`3161b934`): Opus 5.5 (`claude-opus-5-5`), selected with `/model`. Every assistant turn in the log records this model.
   - Fresh-session probe (`a43e5c96`, December 1, 2026): Opus 5.5 (`claude-opus-5-5`), passed as `--model claude-opus-5-5`. All 36 assistant records in the log show this model.
@@ -30,9 +31,9 @@
 | --- | --- | --- | --- | --- |
 | AC-1 — Label contrast (target 8:1, minimum 7:1) | Open and Locked out are `rgb(137,96,29)` on `rgb(251,239,209)` = **4.89:1**. Overdue "Not acknowledged" is `rgb(153,67,33)` on `rgb(248,227,215)` = **5.33:1**. Values are the same at 06:10 and 06:40, and match the Step 3 baseline. | Open is `rgb(20,48,42)` on `rgb(255,255,255)` = **14.13:1**. Locked out is `rgb(255,255,255)` on `rgb(92,26,11)` = **13.06:1**. "Handover overdue" is `rgb(61,36,0)` on `rgb(255,243,214)` = **13.12:1**. Values are the same at both fixture times. All ratios are truncated, not rounded up. | Target met in the assistant-run Chromium check. Timothy’s personal DevTools result is pending. | Computed `color` and effective `background-color` from `getComputedStyle`, using the WCAG relative-luminance formula. |
 | AC-2 — Legible, independent labels (target 16 px, minimum 14 px; grayscale and fit) | All four list labels are **9 px**, so V2 fails on size. Separate text cues exist. No horizontal overflow (`scrollWidth` 768 = `innerWidth` 768). | Status and overdue labels are **16 px**, weight 700. With a `grayscale(1)` filter at 06:40, Press 12 reads "Locked out" plus a separate "Handover overdue", and Molder 8 reads "Open" plus "Handover overdue". No clipping. `scrollWidth` 768 = `innerWidth` 768. The overdue label wraps to two lines, which the criterion allows. Both rows stay inside the first 1024 px viewport (Press 12 at 477–707, Molder 8 at 717–929). | Target met in the assistant-run Chromium check. Timothy’s personal grayscale and layout inspection is pending. | Computed `font-size`, bounding boxes and a grayscale zoom capture. The pre-overdue "Awaiting acknowledgment" text is 12 px, but AC-2 covers only the status and overdue labels. |
-| AC-3 — At-a-glance recognition (12 trials) | Version-specific results unavailable | Version-specific results unavailable | One reported run met the target. One failed the minimum. | See the reported physical trial outcomes below. |
+| AC-3 — Overdue label updates after acknowledgment ([revised criterion](quality-requirement.md#ac-3--overdue-label-updates-after-acknowledgment)) | **1/4**, exit 1. A, B, and D show `Not acknowledged` instead of explicit overdue wording. C shows `Open / Acknowledged`. | **4/4**, exit 0. A: `Open / Handover overdue`. B: `Locked out / Handover overdue`. C: `Open / Acknowledged`. D: `Locked out / Handover overdue`. | All four checks pass on the candidate. | V2 [JSON](evidence-accumulated/ac3/v2/result.json), [before](evidence-accumulated/ac3/v2/before.png), [after](evidence-accumulated/ac3/v2/after.png). Candidate [JSON](evidence-accumulated/ac3/candidate/result.json), [before](evidence-accumulated/ac3/candidate/before.png), [after](evidence-accumulated/ac3/candidate/after.png). [Exit codes](evidence-accumulated/ac3/exit-codes.txt). |
 
-**AC-3 physical trial outcomes, reported by Timothy.** In the first run, 12 of 12 responses were correct within three seconds without aids, meeting the target. In the second run, 11 of 12 responses were correct within three seconds without aids. The remaining response missed an overdue handover on a locked-out press, so the run failed the minimum. The trial-level records, version breakdown, and viewing conditions were not provided.
+**Historical timed-trial record, reported by Timothy under the original AC-3.** In the first run, 12 of 12 responses were correct within three seconds without aids, meeting the target. In the second run, 11 of 12 responses were correct within three seconds without aids. The remaining response missed an overdue handover on a locked-out press, so the run failed the minimum. The trial-level records, version breakdown, and viewing conditions were not provided. This record precedes the revised browser criterion.
 
 
 ## 2. Regression check
@@ -50,6 +51,17 @@ The [V2 matrix](../traceability-v2.md) does not mark any requirement "fully sati
 | REQ-07 — handover | Yes | Same scripted sequence on both versions at 06:40: the outgoing technician's own acknowledgment is not accepted, Maya's acknowledgment of Molder 8 succeeds, and the list then shows "Acknowledged". The machine view still shows "Not acknowledged" when overdue, unchanged from V2. |
 | REQ-08 — repair verification | Yes (automated) | Same test run. |
 | REQ-09 — complete records | Yes | Tests pass. The isolation gate still blocks acknowledgment (see REQ-06). |
+
+### Clean-export test and packaging verification
+
+| Check | Result | Evidence |
+| --- | --- | --- |
+| `npm test` | Exit **0**. **28 passed, 0 failed**. | [Test output](evidence-accumulated/clean-export/npm-test.txt) |
+| `npm run build` | Exit **0**. `Built comparison site: dist/v1/ and dist/v2/ (frozen, verified) and dist/candidate/ (CR-4).` | [Build output](evidence-accumulated/clean-export/npm-build.txt) |
+| Frozen V1 | All four files in the frozen source and packaged V1 matched the V1 SHA-256 manifest. | [SHA-256 comparison](evidence-accumulated/clean-export/packaging.txt) |
+| Packaged V2 and candidate | All four files in `dist/v2` matched the clean `v2` branch frontend at `5d686de`. All four files in `dist/candidate` matched the candidate frontend. Three candidate files differ from V2: `app.js`, `domain.js`, and `styles.css`. | [SHA-256 comparison](evidence-accumulated/clean-export/packaging.txt) |
+
+The comparison page displays `Frozen baseline 816cdef · complete isolation evidence · separate stop intervals · explicit handover · recorded operating-shift verification`. `816cdef` is the accumulated setup commit. The V2 branch revision verified byte-for-byte was `5d686de`.
 
 ## 3. Problems found
 

@@ -1,0 +1,40 @@
+
+> press-maintenance-v2@2.0.0 test
+> node --test tests/*.test.js
+
+✔ FR-028: at 06:10 the status labels identify Open and Locked out, none overdue (2.00375ms)
+✔ FR-030: status label tokens reach the 8:1 target (0.239583ms)
+✔ FR-029: at 06:40 both rows are overdue with statuses unchanged; acknowledgment clears only overdue (0.630459ms)
+✔ FR-030: overdue token contrast ≥ 8:1 and label font sizes ≥ 16 px (0.317792ms)
+✔ REQ-01: no-field sensor/manual stops and active interval deduplication (1.095375ms)
+✔ REQ-02: running/frozen whole minutes and invalid timestamp refusals (0.260875ms)
+✔ REQ-03: fixed code list, missing fields and early code preservation (0.24025ms)
+✔ F-01: removed unverified lock retains missing verifier evidence and blocks release/closeout (0.245042ms)
+✔ F-01: applicable sources are required at handover and release (0.197083ms)
+✔ F-01: only supervisor may exclude untouched source with explicit stamped reason (0.233ms)
+✔ F-01: exclusion cannot hide history and excluded source cannot be locked (0.130958ms)
+✔ REQ-06/09: valid active isolation can be handed over; historical per-cycle completeness persists (0.210459ms)
+✔ F-02: production cannot precede release; equality is allowed (0.291666ms)
+✔ F-01/F-02: each relock cycle needs verification and invalidates release (0.595666ms)
+✔ F-03: new stop after good part is captured while reason/closure remain pending (0.240208ms)
+✔ F-03/08: pending closeout participates in repeat classification independently of closure time (0.109625ms)
+✔ REQ-04/05: photo-only entry, empty refusal, stamps and latest next-action summary (0.459208ms)
+✔ F-04: overdue explicit handover persists across current-shift notes (0.185917ms)
+✔ F-04: critical isolation change requires reacknowledgment and retains previous snapshot (0.094708ms)
+✔ REQ-07: dated midnight shifts and current-shift events have no inherited obligation (0.04575ms)
+✔ REQ-08: full-shift boundaries and normal operating evidence (0.281583ms)
+✔ F-05: different-reason ongoing stop cannot establish a full operating shift (0.12175ms)
+✔ F-05: unrelated stopped shift waits for resumption and next uninterrupted full shift (0.113833ms)
+✔ F-05: matching recurrence after original interrupted deadline still reopens before evidence completes (0.099917ms)
+✔ F-05: unknown classification stays pending; late matching reason retains stop time (0.06025ms)
+✔ F-05: stop exactly at verification end does not invalidate completed operating shift (0.050958ms)
+✔ F-05: correcting open reason recalculates repeat links without inventing operation (0.053875ms)
+✔ REQ-01–09: closed mutation, role violations and backward clock remain refused (0.099583ms)
+ℹ tests 28
+ℹ suites 0
+ℹ pass 28
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 47.025833

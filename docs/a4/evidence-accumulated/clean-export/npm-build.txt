@@ -1,0 +1,5 @@
+
+> press-maintenance-v2@2.0.0 build
+> node scripts/build.mjs
+
+Built comparison site: dist/v1/ and dist/v2/ (frozen, verified) and dist/candidate/ (CR-4).

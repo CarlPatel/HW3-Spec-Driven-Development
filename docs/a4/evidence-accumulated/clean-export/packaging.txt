@@ -1,0 +1,6 @@
+Frozen V1 source vs manifest PASS (4 SHA-256 matches)
+Packaged V1 vs manifest PASS (4 SHA-256 matches)
+Frozen V2 source vs v2 branch frontend PASS (4 SHA-256 matches)
+Packaged V2 vs v2 branch frontend PASS (4 SHA-256 matches)
+Packaged candidate vs candidate frontend PASS (4 SHA-256 matches)
+Candidate is in dist/candidate; V2 is in dist/v2. Byte differences: app.js, domain.js, styles.css
