@@ -39,19 +39,29 @@ During planning and validation, Windows line endings caused problems twice. A pr
 
 The fresh-session probe got 4 of 5 answers fully right. The merged spec and its list of replaced rules kept both current and old rules easy to find. The probe found an out-of-date task status, wrong CSS class names, and an old file without a "superseded" label. I used the shared requirement and my own judgement about merging the specs and the build to perform my interventions to fix the tast status.
 
+### Carl Patel, Discarded spec
+The first implementation clause checked out the main branch where there were A3 artifacts and I couldn’t confirm that Claude had disregarded the spec. Therefore I immediately quit the session and switched over to a new session and new isolated branch. In this it reported a powershell (pwsh) problem saying it was unavailable when it wasn’t needed, but it quickly resolved itself. Neither of these were an implementation defect, just some start up troubles in following instructions. 
+
+Then Claude needed some clarification of V2’s “Not acknowledged” label, which I helped it through and made some personal judgment calls that eventually made my branch visually the best and chosen for V3. This included questions about how the font should be changed, and if icons were needed or the subtext. This was a requirement issue, since V2 already had the deployment meeting its acceptance criteria, but then I updated it and everything needed to meet my new acceptance criteria with the new requirement. 
+
+I also had some trouble with the spec.md files and plan.md files having contradictory statements, between draft and approved, but those I manually fixed. 
+
+My fresh session probe only scored a 1/5, but with 4 partially answered, and it preserved the handover labels, row content and its location. The probe found no conflicting duplicate behavior outside the draft vs approved label, but that didn’t affect any functionality. It also missed some rationale for the legibility threshold and older row rules, but the results still ended up pretty fine and passed all the tests we defined for it.
+
 
 ## 4. Mode Comparison (group)
 
 | Measure | Living spec | Accumulated changes | Discarded spec |
 | --- | --- | --- | --- |
-| Acceptance criteria met | | | |
-| Regressions found | | | |
-| Interventions, by knowledge source | | | |
-| Maintenance issues found | | | |
-| Probe answers correct, out of 5 | | | |
-| Time spent | | | |
+| Acceptance criteria met | 3/3 | 3/3 | 3/3 |
+| Regressions found | 0 regressions found; 29/29 tests passed | 0 regressions found; 28/28 tests passed | 0 regressions found; 30/30 tests passed |
+| Interventions by knowledge source | 4: shared criteria, V2 code, judgment and environment | 5: group requirements and mode chosen at initialize, over due wording, claude questions during session | 3: draft of the spec, draft of AC-2, review plan |
+| Maintenance issues found | 9: windows checkout build issues (many issues, but ran on clean build), and some inconsistency in the measurement evidence references | 3: different overdue labels across views, missing threshold rational, and differences in expected vs actual text wrapping and contrast | 3: Initial use of git main checkout, and some terminal commands |
+| Probe answers correct, out of 5 | 3/5 fully correct, 2 partial | 2/5 fully correct, 3 partial | 1/5 fully correct, 4 partial |
+| Time spent, as reported | ~1 h 35 min implementation | ~2 h 15 min implementation | ~2 h implementation |
 
-State which branch the group selected and why. Argue whether a particular mode was best or whether the modes were equivalent, citing differences in the table and specific observations from Section 3. Each mode was tried once, by a different person. Explain which differences the group attributes to the mode and which differences could come from other causes, such as a member's prompting or run-to-run variation in the agent. A member who disagrees with the group's conclusion records the dissent here.
+We chose the Discarded branch for the basis of V3 because it met all the acceptance criteria we created for it. It also passed all 30 automated tests and found no regressions. All modes were equivalent in terms of test and no regressions were found in any. They were also very similar in terms of interventions and maintenance issues found, all around 5 with the exception of One thing that isn’t shown in these numbers is the visual appeal, in which we had sat down together and each went through and tested all 3 modes assessing them on their visual attributes and usability that can’t really be tested by scripts or AI prompts. We all agreed that V3 was the cleanest and most usable.
+The main difference between the modes was the amount of context a fresh Claude session could recover. The discard did score the lowest at 1/5, but we felt that was an ok tradeoff for its simpler usability. This could've come from user prompting to make changes rather than planning out extensive spec files first, but that would take a bit more research to figure out.
 
 ## 5. Reflection (group)
 
