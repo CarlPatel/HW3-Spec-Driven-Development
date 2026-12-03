@@ -13,7 +13,7 @@
 | 4. Prototype V2 | [Open V2](https://carlpatel.github.io/HW3-Spec-Driven-Development/v2/) |
 | 5. Requirements Analysis and Learning Log | [learning-log.md](learning-log.md) — requirements selection, relationships, V1 evaluation, revisions and reflection |
 
-[Compare both deployed prototypes](https://carlpatel.github.io/HW3-Spec-Driven-Development/).
+[Compare the prototypes](https://carlpatel.github.io/HW3-Spec-Driven-Development/) or [open Prototype V3](https://carlpatel.github.io/HW3-Spec-Driven-Development/v3/), built from the [selected Discarded revision](https://github.com/CarlPatel/HW3-Spec-Driven-Development/tree/5df0caecb7a1c6b943a6b158f2d31c2f0b1373a2).
 All submission artifacts are present on this default branch. V2 descends from V1;
 the original version refs and frozen V1 application remain preserved.
 
@@ -22,7 +22,7 @@ the original version refs and frozen V1 application remain preserved.
 | Deliverable | Direct links |
 |---|---|
 | Mode branches | [Austin Huang — Living spec](https://github.com/CarlPatel/HW3-Spec-Driven-Development/tree/a4-living-gtmancobrar) · [Timothy Zhang — Accumulated changes](https://github.com/CarlPatel/HW3-Spec-Driven-Development/tree/a4-accumulated-timothy) · [Carl Patel — Discarded spec](https://github.com/CarlPatel/HW3-Spec-Driven-Development/tree/a4-discarded-carlpatel) |
-| Prototype V3 | [V3 deployment URL](https://carlpatel.github.io/HW3-Spec-Driven-Development/v3/) · [V2 comparison](https://carlpatel.github.io/HW3-Spec-Driven-Development/v2/) · [Selected Discarded revision](https://github.com/CarlPatel/HW3-Spec-Driven-Development/tree/5df0caecb7a1c6b943a6b158f2d31c2f0b1373a2). V3 deployment from the default branch is pending. |
+| Prototype V3 | [V3 deployment URL](https://carlpatel.github.io/HW3-Spec-Driven-Development/v3/) · [V2 comparison](https://carlpatel.github.io/HW3-Spec-Driven-Development/v2/) · [Selected Discarded revision](https://github.com/CarlPatel/HW3-Spec-Driven-Development/tree/5df0caecb7a1c6b943a6b158f2d31c2f0b1373a2). The GitHub Pages workflow publishes V3 when these changes are pushed to the default branch. |
 | Change Request Analysis | [Analysis, ranking, and selection](docs/a4/analysis.md) |
 | Quality Requirement and Evidence | [Shared quality requirement](docs/a4/quality-requirement.md) · Austin: [evidence](docs/a4/evidence-living.md), [session logs](docs/a4/session-logs-living/) · Timothy: [evidence](docs/a4/evidence-accumulated.md), [session logs](docs/a4/session-logs-accumulated/) · Carl: [evidence](docs/a4/evidence-discarded.md), [session logs](docs/a4/session-logs-discarded/) |
 | Traceability Matrix | [V2 baseline and selected V3 requirements](docs/traceability-v2.md) |
