@@ -12,8 +12,8 @@
 
 | Criterion | Baseline on V2 | Result on this branch | Target met? | Evidence |
 | --- | --- | --- | --- | --- |
-| AC-1 — Label contrast | Shared Step 3 baseline from V2 CSS is 4.89:1 for repair status and 5.33:1 for overdue handover. | Codex measured 13.52:1 (Open), 11.39:1 (Locked out), and 11.36:1 (overdue). | Yes in Codex check. Personal check pending. | [Browser verification](#supplemental-browser-verification-by-codex). |
-| AC-2 — Legible, independent labels | Shared Step 3 baseline is 9 CSS px. | Codex measured 16 CSS px, with readable grayscale text, no detected clipping or horizontal overflow, and both states visible together on Press 12 at 06:40. | Yes in Codex check. Personal check pending. | [Browser verification](#supplemental-browser-verification-by-codex). |
+| AC-1 — Label contrast | Shared Step 3 baseline from V2 CSS is 4.89:1 for repair status and 5.33:1 for overdue handover. | Codex measured 13.52:1 (Open), 11.39:1 (Locked out), and 11.36:1 (overdue). | Yes. Carl personally checked the criterion and confirmed it passed. | [Browser verification](#supplemental-browser-verification-by-codex). |
+| AC-2 — Legible, independent labels | Shared Step 3 baseline is 9 CSS px. | Codex measured 16 CSS px, with readable grayscale text, no detected clipping or horizontal overflow, and both states visible together on Press 12 at 06:40. | Yes. Carl personally checked the criterion and confirmed it passed. | [Browser verification](#supplemental-browser-verification-by-codex). |
 | AC-3 — Overdue label updates after acknowledgment | **1/4**. Only Molder 8 after acknowledgment passed. | **4/4**. All row checks passed. | **Yes.** Carl’s personal rerun confirmed the supplemental result. | [Revised shared procedure](quality-requirement.md#ac-3--overdue-label-updates-after-acknowledgment) and [personal browser run](#carl-patels-personal-ac-3-run). |
 
 ### Revised AC-3 browser run
@@ -98,7 +98,7 @@ The read-only rerun inspected a clean checkout of `a4-discarded-carlpatel` at `6
 
 ## Supplemental browser verification by Codex
 
-Compared the frontend from the original `v2` ref with candidate `10410c6` at 768 × 1024 in the browser. These are Codex observations. Carl’s personal AC-3 results appear above. The other personal checks are pending.
+Compared the frontend from the original `v2` ref with candidate `10410c6` at 768 × 1024 in the browser. The measurements below are Codex observations. Carl confirmed that AC-1 and AC-2 passed in his personal checks. His personal AC-3 results appear above.
 
 | Check | Original V2 | Candidate |
 | --- | --- | --- |
