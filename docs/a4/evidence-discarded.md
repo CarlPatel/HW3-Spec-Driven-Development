@@ -2,11 +2,11 @@
 
 - **Member:** Carl Patel
 - **Mode:** Discarded spec
-- **Branch:** `a4-discarded-carlpatel`, candidate commit `10410c6`
+- **Branch:** `a4-discarded-carlpatel`, implementation commit `10410c6`. Personal AC-3 run used `5df0cae`, which updates specification and verification documentation. The frontend is identical to `10410c6`.
 - **Claude Code model:** Opus 5.5
 - **Effort level:** Medium
 - **Time spent:** 1 hour
-- **Session logs:** Export pending. From the group repo, run `bash a4-kit/a4-setup.sh save-logs discarded` after exiting Claude.
+- **Session logs:** [Discarded session logs](session-logs-discarded/), including the original probe and the post-revision rerun.
 
 ## 1. Acceptance criteria
 
@@ -14,7 +14,7 @@
 | --- | --- | --- | --- | --- |
 | AC-1 — Label contrast | Shared Step 3 baseline from V2 CSS is 4.89:1 for repair status and 5.33:1 for overdue handover. | Codex measured 13.52:1 (Open), 11.39:1 (Locked out), and 11.36:1 (overdue). | Yes in Codex check. Personal check pending. | [Browser verification](#supplemental-browser-verification-by-codex). |
 | AC-2 — Legible, independent labels | Shared Step 3 baseline is 9 CSS px. | Codex measured 16 CSS px, with readable grayscale text, no detected clipping or horizontal overflow, and both states visible together on Press 12 at 06:40. | Yes in Codex check. Personal check pending. | [Browser verification](#supplemental-browser-verification-by-codex). |
-| AC-3 — Overdue label updates after acknowledgment | **1/4**. Only Molder 8 after acknowledgment passed. | **4/4**. All row checks passed. | **Yes in the automated Codex run.** Carl’s personal rerun is pending. | [Revised shared procedure](quality-requirement.md#ac-3--overdue-label-updates-after-acknowledgment) and [browser run](#revised-ac-3-browser-run). |
+| AC-3 — Overdue label updates after acknowledgment | **1/4**. Only Molder 8 after acknowledgment passed. | **4/4**. All row checks passed. | **Yes.** Carl’s personal rerun confirmed the supplemental result. | [Revised shared procedure](quality-requirement.md#ac-3--overdue-label-updates-after-acknowledgment) and [personal browser run](#carl-patels-personal-ac-3-run). |
 
 ### Revised AC-3 browser run
 
@@ -31,6 +31,13 @@ Codex ran the same [Playwright check](check-ac3.mjs) against clean frontend expo
 - Discarded candidate evidence: [before](ac3-evidence/discarded/before.png), [after](ac3-evidence/discarded/after.png), [assertions](ac3-evidence/discarded/result.json).
 
 To repeat, make Playwright available to Node (or set `PLAYWRIGHT_MODULE_PATH` to its absolute module entry point) and install Playwright Chromium (or set `CHROME_PATH` to a local Chrome executable). Run `node docs/a4/check-ac3.mjs <frontend-directory> <output-directory> <commit>` from the group checkout for both V2 and your branch. Use clean exports or clean checkouts of the commits under evaluation. The runner writes two screenshots and a JSON report and exits with code 1 if any row fails. Record the personal run separately.
+
+### Carl Patel’s personal AC-3 run
+
+On December 1, Carl ran the shared browser check on clean exports of V2 (`5d686de`) and his Discarded candidate (`5df0cae`). Both used Chromium 158.0.8127.37 at 768 × 1024 CSS px, 100% zoom, and demo time 06:40.
+
+- **V2 1/4.** Check C passed after Molder 8 was acknowledged. A, B, and D failed because the overdue rows read **Not acknowledged**. [JSON](ac3-evidence/discarded/revision/v2/result.json), [before](ac3-evidence/discarded/revision/v2/before.png), [after](ac3-evidence/discarded/revision/v2/after.png).
+- **Discarded 4/4.** Both rows showed **Handover overdue** before acknowledgment. Afterward, Molder 8 showed **Open** and **Handover: Acknowledged**, while Press 12 still showed **Locked out** and **Handover overdue**. [JSON](ac3-evidence/discarded/revision/candidate/result.json), [before](ac3-evidence/discarded/revision/candidate/before.png), [after](ac3-evidence/discarded/revision/candidate/after.png).
 
 ### Original AC-3 timed trials
 
@@ -75,9 +82,23 @@ The probe ran against candidate `10410c6` before AC-3 was revised. Its answers r
 | 4. Which earlier rules about the Open repairs list still apply after this change? | Repair status, the 30-minute handover deadline, acknowledgment, isolation, release, and closeout still apply. Earlier project documents were removed. Code and tests retain some original requirement IDs and executable rules. | Mostly. The preserved rules are correct. The answer focuses on domain behavior and does not enumerate all earlier list display obligations, such as showing next action and latest technician. It did recover those display boundaries in answer 3. | `spec.md` FR-013 and state definitions. `README.md`, `frontend/domain.js`, and `tests/domain.test.js`. Earlier list obligations appear in V2's retained FR-011. |
 | 5. Do any files in this repository disagree about how the Open repairs list should behave? List the files. | No behavior conflict found. The spec's Draft status conflicts with the plan's approved wording, and the plan describes the ignored feature pointer as committed. The baseline and frozen V1 deliberately describe or show older behavior. | Yes. Both discrepancies are about project records rather than the required list behavior. | `spec.md`, `plan.md`, `.specify/.gitignore`, `verification.md`, and `versions/v1/frontend/`. |
 
+### Post-revision fresh-session probe
+
+The read-only rerun inspected a clean checkout of `a4-discarded-carlpatel` at `65d7eb56c0495d963e593378c59a2dc65c15e6cc`. [Raw Claude session log](session-logs-discarded/89fee335-1737-4565-aa6a-256977f47a1b.jsonl).
+
+| Question | Grade | Review |
+| --- | --- | --- |
+| Q1. What is the current target for status legibility on the Open repairs list, and which file states the target? | Partial | Recovered the size and contrast thresholds, grayscale and layout checks, and the revised browser check. It cited SC-003 but did not state the four expected row outcomes or explicitly say that all four must pass. |
+| Q2. Why was that target chosen, and what trade-off was accepted? | Partial | Recovered the tinted-glasses problem and the trade-off between larger labels and row density. The branch did not supply the shared rationale for the enhanced contrast benchmark, contrast headroom, or the exact size thresholds. |
+| Q3. What must not change when someone next modifies the Open repairs list? | Correct | Recovered the independent cues, row content, navigation, and the existing domain and safety rules. |
+| Q4. Which earlier rules about the Open repairs list still apply after this change? | Partial | Recovered status and handover rules, but missed V2's row-selection rule: one row per machine with an unclosed record, showing its active stop or otherwise its newest record awaiting closeout. The claim that only timed AC-3 was replaced also overlooks the old overdue presentation. |
+| Q5. Do any files in this repository disagree about how the Open repairs list should behave? List the files and describe each disagreement. | Partial | Found the stale baseline wording, Draft versus approved, the untracked feature pointer described as committed, and the broad pending heading despite the completed AC-3 run. The two cited candidate commits have identical frontend files, and evidence stored in the group checkout is a provenance limitation. The browser runner matches the full positive acknowledgment label with an optional Handover prefix. It does not use a substring match. Pending closeout is outside the change scope. |
+
+**Post-revision score under the strict full-credit rubric:** 1 of 5 fully correct, with 4 partial answers. The rerun recovered the revised AC-3 from the branch. The personal browser result remains V2 1/4 and Discarded 4/4.
+
 ## Supplemental browser verification by Codex
 
-Compared the frontend from the original `v2` ref with candidate `10410c6` at 768 × 1024 in the browser. These are Codex observations. The personal Step 5 results above remain pending.
+Compared the frontend from the original `v2` ref with candidate `10410c6` at 768 × 1024 in the browser. These are Codex observations. Carl’s personal AC-3 results appear above. The other personal checks are pending.
 
 | Check | Original V2 | Candidate |
 | --- | --- | --- |
