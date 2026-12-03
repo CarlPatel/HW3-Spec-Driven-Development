@@ -159,3 +159,16 @@ compromises, C-2 remains unresolved, and I-2 keeps both resumption and durabilit
 The user approved mock defaults, not real stakeholder safety policy. No new goals
 for real sensors, authentication, persistence or retrospective corrections are added.
 See specs/003-v2-record-integrity/spec.md for revised FRs and acceptance scenarios.
+
+## Assignment 4 proposed softgoals
+
+| Softgoal | Parent and supported goals | Change request and disposition |
+|---|---|---|
+| **G5.1 — Retain committed press records across tablet reload or reopen.** | Refines G5. Supports complete downtime history (G1.1), shift handover (G1.3), and complete, auditable records (G3 and G3.4). | [A4-CR-2](a4/analysis.md#a4-cr-2--keep-shift-records-after-reopening-the-tablet). Deferred for this sprint. |
+| **G6.1 — Distinguish repair and handover states at a glance under normal night-shift viewing conditions.** | Refines G6. Supports showing repair state (G1.3.2) and communicating isolation (G2.1). | [A4-CR-4](a4/analysis.md#a4-cr-4--distinguish-open-locked-out-and-overdue-states-at-night). Selected for V3, with the Open repairs list as the scope. The [shared quality requirement](a4/quality-requirement.md) defines the prototype checks. |
+
+### Assignment 4 conflict and priority
+
+[A4-CR-1](a4/analysis.md#a4-cr-1--find-the-next-action-at-handover) supports quick access to the next action (G1.3.2). [A4-CR-3](a4/analysis.md#a4-cr-3--review-each-active-lock-during-handover) supports reviewing each active lock (G2.1) before accepting handover (G1.3.5). Putting a full per-lock review on the initial repair screen can push the next-action summary below the visible area and add scrolling. Both requests remain in scope for future consideration. If both proceed, require the lock review before acknowledgment while keeping the next action easy to find.
+
+[A4-CR-4 takes priority for this sprint](a4/analysis.md#step-2-ranking-and-selection). Its larger status labels may fit fewer rows in the tablet viewport. Keep next-action text readable and repair details accessible while making the repair status and overdue handover cues easier to distinguish.
