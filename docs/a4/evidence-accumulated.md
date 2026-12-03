@@ -3,7 +3,7 @@
 - **Member:** Timothy Zhang
 - **Mode:** Accumulated changes (flow-forward)
 - **Branch:** [`a4-accumulated-timothy`](https://github.com/CarlPatel/HW3-Spec-Driven-Development/tree/a4-accumulated-timothy). Starting point `816cdef` (from `v2` at `5d686de`). Candidate commit `27ef705`.
-- **December 2 clean-export check:** Codex ran the shared runner against V2 `5d686de` and candidate `27ef705`, using macOS 26.6.2 (arm64), Node v23.7.0, npm 10.9.2, Playwright Core 1.56.1, and Google Chrome 158.0.8127.107. Browser setup was 768 × 1024 CSS px, scale 1, and 100% zoom. Both exports used `git -c core.autocrlf=false archive`. The revised run matches the supplemental comparison.
+- **December 2 clean-export check:** Codex ran the shared runner against V2 `5d686de` and candidate `27ef705`, using macOS 26.6.2 (arm64), Node v23.7.0, npm 10.9.2, Playwright Core 1.56.1, and Google Chrome 158.0.8127.107. Browser setup was 768 × 1024 CSS px, scale 1, and 100% zoom. Both exports used `git -c core.autocrlf=false archive`. The revised run matches the [shared comparison](ac3-evidence/accumulated/result.json) ([before](ac3-evidence/accumulated/before.png), [after](ac3-evidence/accumulated/after.png)).
 - **Claude Code model:**
   - Step 4 implementation session (`3161b934`): Opus 5.5 (`claude-opus-5-5`), selected with `/model`. Every assistant turn in the log records this model.
   - Fresh-session probe (`a43e5c96`, December 1, 2026): Opus 5.5 (`claude-opus-5-5`), passed as `--model claude-opus-5-5`. All 36 assistant records in the log show this model.
@@ -16,7 +16,8 @@
   - Step 5 fresh-session probe: **2 min 9 s of logged wall-clock time** (December 1, 2026, 1:04:22–1:06:31 p.m. ET, first user record through last assistant record in the probe log). _Add time spent on personal DevTools checks, tablet trials, and documentation for the full Step 5 total_.
 - **Session logs:** [`docs/a4/session-logs-accumulated/`](session-logs-accumulated/), copied with `bash a4-kit/a4-setup.sh save-logs accumulated` after the probe.
   - `3161b934-…jsonl`: the Step 4 implementation session.
-  - `a43e5c96-…jsonl`: the fresh-session probe.
+  - `a43e5c96-…jsonl`: the original, pre-revision probe.
+  - `95c5f212-…jsonl`: the December 3 post-revision probe.
 
 > **Who ran which check.**
 > - Rows marked _supplemental_ were measured on December 1, 2026 by a separate Claude Code desktop session. That session was not the Step 4 agent and had no access to the working folder's Claude session.
@@ -31,7 +32,7 @@
 | --- | --- | --- | --- | --- |
 | AC-1 — Label contrast (target 8:1, minimum 7:1) | Open and Locked out are `rgb(137,96,29)` on `rgb(251,239,209)` = **4.89:1**. Overdue "Not acknowledged" is `rgb(153,67,33)` on `rgb(248,227,215)` = **5.33:1**. Values are the same at 06:10 and 06:40, and match the Step 3 baseline. | Open is `rgb(20,48,42)` on `rgb(255,255,255)` = **14.13:1**. Locked out is `rgb(255,255,255)` on `rgb(92,26,11)` = **13.06:1**. "Handover overdue" is `rgb(61,36,0)` on `rgb(255,243,214)` = **13.12:1**. Values are the same at both fixture times. All ratios are truncated, not rounded up. | Target met in the assistant-run Chromium check. Timothy’s personal DevTools result is pending. | Computed `color` and effective `background-color` from `getComputedStyle`, using the WCAG relative-luminance formula. |
 | AC-2 — Legible, independent labels (target 16 px, minimum 14 px; grayscale and fit) | All four list labels are **9 px**, so V2 fails on size. Separate text cues exist. No horizontal overflow (`scrollWidth` 768 = `innerWidth` 768). | Status and overdue labels are **16 px**, weight 700. With a `grayscale(1)` filter at 06:40, Press 12 reads "Locked out" plus a separate "Handover overdue", and Molder 8 reads "Open" plus "Handover overdue". No clipping. `scrollWidth` 768 = `innerWidth` 768. The overdue label wraps to two lines, which the criterion allows. Both rows stay inside the first 1024 px viewport (Press 12 at 477–707, Molder 8 at 717–929). | Target met in the assistant-run Chromium check. Timothy’s personal grayscale and layout inspection is pending. | Computed `font-size`, bounding boxes and a grayscale zoom capture. The pre-overdue "Awaiting acknowledgment" text is 12 px, but AC-2 covers only the status and overdue labels. |
-| AC-3 — Overdue label updates after acknowledgment ([revised criterion](quality-requirement.md#ac-3--overdue-label-updates-after-acknowledgment)) | **1/4**, exit 1. A, B, and D show `Not acknowledged` instead of explicit overdue wording. C shows `Open / Acknowledged`. | **4/4**, exit 0. A: `Open / Handover overdue`. B: `Locked out / Handover overdue`. C: `Open / Acknowledged`. D: `Locked out / Handover overdue`. | All four checks pass on the candidate. | V2 [JSON](evidence-accumulated/ac3/v2/result.json), [before](evidence-accumulated/ac3/v2/before.png), [after](evidence-accumulated/ac3/v2/after.png). Candidate [JSON](evidence-accumulated/ac3/candidate/result.json), [before](evidence-accumulated/ac3/candidate/before.png), [after](evidence-accumulated/ac3/candidate/after.png). [Exit codes](evidence-accumulated/ac3/exit-codes.txt). |
+| AC-3 — Overdue label updates after acknowledgment ([revised criterion](quality-requirement.md#ac-3--overdue-label-updates-after-acknowledgment)) | **1/4**, exit 1. A, B, and D show `Not acknowledged` instead of explicit overdue wording. C shows `Open / Acknowledged`. | **4/4**, exit 0. A: `Open / Handover overdue`. B: `Locked out / Handover overdue`. C: `Open / Acknowledged`. D: `Locked out / Handover overdue`. | All four checks pass on the candidate. | V2 [JSON](ac3-evidence/accumulated/revisions/v2/result.json), [before](ac3-evidence/accumulated/revisions/v2/before.png), [after](ac3-evidence/accumulated/revisions/v2/after.png). Candidate [JSON](ac3-evidence/accumulated/revisions/accumulated/result.json), [before](ac3-evidence/accumulated/revisions/accumulated/before.png), [after](ac3-evidence/accumulated/revisions/accumulated/after.png). [Exit codes](ac3-evidence/accumulated/revisions/exit-codes.txt). |
 
 **Historical timed-trial record, reported by Timothy under the original AC-3.** In the first run, 12 of 12 responses were correct within three seconds without aids, meeting the target. In the second run, 11 of 12 responses were correct within three seconds without aids. The remaining response missed an overdue handover on a locked-out press, so the run failed the minimum. The trial-level records, version breakdown, and viewing conditions were not provided. This record precedes the revised browser criterion.
 
@@ -107,3 +108,17 @@ Reconstructed from the session log (UTC timestamps). _Timothy: add anything from
 - The flow-forward spec kept the current rules, the "must not change" boundary and the history of earlier rules recoverable. A newcomer could follow 002 → 003 → 004.
 - It lost the *why* behind the numbers. The WCAG rationale and the assumptions table stayed in `docs/a4`, which the agent never sees, and 004 does not restate them.
 - Frozen directories also accumulate stale statements (FR-017, the 002 quickstart) that only a reader who knows to read them in order can reconcile.
+
+### Post-revision fresh-session probe
+
+The December 3 read-only probe inspected tracked files on `a4-accumulated-timothy` at `bb8bc5b15b24809552210fca1b299d386563c230`, after SC-403 was updated for revised AC-3. All five questions were asked in one message. The session ran for 1 min 13 s from the prompt through the final answer. [Raw session log](session-logs-accumulated/95c5f212-0ee0-43ae-a171-97fd25c0c0cb.jsonl).
+
+| Question | Grade | Review |
+| --- | --- | --- |
+| Q1. What is the current target, and where is it stated? | Partial | Recovered the contrast and text-size thresholds, the layout limits, independent text cues, and all four revised SC-403 row assertions. Omitted SC-402's explicit grayscale or achromatopsia verification. |
+| Q2. Why was the target chosen, and what trade-off was accepted? | Partial | Recovered the tinted-glasses problem, the lockout risk, and the decision to allow wrapping. The shared rationale for the exact contrast and size thresholds was missing from the answer. |
+| Q3. What must not change? | Correct | Recovered the list content, navigation, independent cues, and the existing acknowledgment, isolation, release, handover, and closeout rules. |
+| Q4. Which earlier rules still apply? | Partial | Recovered list fields, the status vocabulary, and the acknowledgment and safety rules. Omitted the row-selection rule of one row per machine with an unclosed record, showing its active stop or otherwise its newest record awaiting closeout. |
+| Q5. Where do files disagree? | Correct | Identified the frozen overdue wording, differing V2 baseline references, historical timed-trial text, and discrepancies in wrapping, contrast, and document status. It identified the current overdue wording and browser criterion. |
+
+**Post-revision score under the strict full-credit rubric:** 2 of 5 fully correct, with 3 partial answers. The revised AC-3 browser check in Section 1 passed 4 of 4 assertions on the candidate and 1 of 4 on V2.
