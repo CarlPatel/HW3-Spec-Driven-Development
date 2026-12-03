@@ -93,15 +93,15 @@ Fill this part in during Step 5. Part A must not be copied into it.
 
 Supplemental run on December 1: **discarded candidate 4/4, V2 1/4**. Codex ran the same Chromium assertions on clean exports of `10410c6` and `5d686de`. V2 passed check C and failed A, B, and D because its overdue text read **Not acknowledged**. The group checkout stores the captured labels, JSON reports and screenshots in `docs/a4/ac3-evidence/`, with the repeatable check at `docs/a4/check-ac3.mjs`. The original timed results remain in the group evidence.
 
-Personal run status: **pending**. Record personal results in the table below.
+Personal run status: **complete**. Carl ran the check on December 1 using Chromium 158.0.8127.37 on clean exports of V2 `5d686de` and Discarded `5df0cae`. V2 passed **1/4**, and Discarded passed **4/4**. The group checkout stores the personal reports and screenshots in `docs/a4/ac3-evidence/carl-personal/`.
 
 Use a fresh Chromium session at 768 × 1024 CSS px, portrait, 100% zoom, with the seeded repairs and no network throttling. At 06:40, record both rows. Open Molder 8 with an eligible incoming-shift technician account, select **Acknowledge handover**, then record both rows again. Assert the expected visible text in each named row. Match **Acknowledged** as the positive state. Save the browser output and before and after screenshots.
 
 | Check | Expected visible row state | Baseline V2 observed / pass | Candidate observed / pass |
 | --- | --- | --- | --- |
-| A. Molder 8 before | Open and Handover overdue | Pending | Pending |
-| B. Press 12 before | Locked out and Handover overdue | Pending | Pending |
-| C. Molder 8 after | Open and Acknowledged, overdue cue absent | Pending | Pending |
-| D. Press 12 after | Locked out and Handover overdue | Pending | Pending |
+| A. Molder 8 before | Open and Handover overdue | Open / Not acknowledged — **Fail** | Open / Handover overdue · Not acknowledged — **Pass** |
+| B. Press 12 before | Locked out and Handover overdue | Locked out / Not acknowledged — **Fail** | Locked out / Handover overdue · Not acknowledged — **Pass** |
+| C. Molder 8 after | Open and Acknowledged, overdue cue absent | Open / Acknowledged — **Pass** | Open / Handover: Acknowledged — **Pass** |
+| D. Press 12 after | Locked out and Handover overdue | Locked out / Not acknowledged — **Fail** | Locked out / Handover overdue · Not acknowledged — **Pass** |
 
 **Target and minimum:** 4 of 4 row checks pass. Record the variant and commit for each run in the group evidence.
