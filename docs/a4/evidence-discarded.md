@@ -47,11 +47,11 @@ The following results are from the original criterion, before the December 1 rev
 
 ## 2. Regression check
 
-The [V2 matrix](../traceability-v2.md) records technical checks and remaining validation for REQ-01 through REQ-09. It does not assign a blanket fully satisfied status. Record the individual rerun results below.
+The [V2 matrix](../traceability-v2.md) records technical checks and remaining validation for REQ-01 through REQ-09. It does not assign a blanket fully satisfied status. Carl personally rechecked the V2 requirements and scenarios on the Discarded candidate.
 
 | Requirement | Still satisfied? | Evidence |
 | --- | --- | --- |
-| V2 requirements and scenarios rechecked by Carl | Pending | Add personally observed results. [Supplemental Codex checks](#supplemental-browser-verification-by-codex) cover row navigation, next-action display, handover acknowledgment, and the test suite. |
+| V2 requirements and scenarios rechecked by Carl | Pass | Carl reported no regressions across the requirements and scenarios he rechecked. [Supplemental Codex checks](#supplemental-browser-verification-by-codex) cover row navigation, next-action display, handover acknowledgment, and the test suite. |
 
 ## 3. Problems found
 

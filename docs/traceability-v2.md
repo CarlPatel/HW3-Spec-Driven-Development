@@ -36,4 +36,4 @@ where human checks or stakeholder decisions remain outstanding. See
 V1's code, spec, assessment and history are preserved. V2 adds requirements refinements
 and implementation on top of that baseline; it does not rewrite the original evaluation.
 
-The V3 evaluation is scoped to the Open repairs list. Supplemental regression checks include the automated tests and selected browser workflows. Carl’s personal regression check is [pending](a4/evidence-discarded.md#2-regression-check). The revised browser criterion verifies visible states before and after acknowledgment. Recognition through tinted eyewear under night-shift conditions remains unverified.
+The V3 evaluation is scoped to the Open repairs list. Supplemental regression checks include the automated tests and selected browser workflows. Carl’s [personal regression recheck](a4/evidence-discarded.md#2-regression-check) found no regressions. The revised browser criterion verifies visible states before and after acknowledgment. Recognition through tinted eyewear under night-shift conditions remains unverified.
