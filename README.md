@@ -17,10 +17,21 @@
 All submission artifacts are present on this default branch. V2 descends from V1;
 the original version refs and frozen V1 application remain preserved.
 
+## Assignment 4 — Change Requests and Spec Maintenance
+
+| Deliverable | Direct links |
+|---|---|
+| Mode branches | [Austin Huang — Living spec](https://github.com/CarlPatel/HW3-Spec-Driven-Development/tree/a4-living-gtmancobrar) · [Timothy Zhang — Accumulated changes](https://github.com/CarlPatel/HW3-Spec-Driven-Development/tree/a4-accumulated-timothy) · [Carl Patel — Discarded spec](https://github.com/CarlPatel/HW3-Spec-Driven-Development/tree/a4-discarded-carlpatel) |
+| Prototype V3 | [V3 deployment URL](https://carlpatel.github.io/HW3-Spec-Driven-Development/v3/) · [V2 comparison](https://carlpatel.github.io/HW3-Spec-Driven-Development/v2/) · [Selected Discarded revision](https://github.com/CarlPatel/HW3-Spec-Driven-Development/tree/5df0caecb7a1c6b943a6b158f2d31c2f0b1373a2). V3 deployment from the default branch is pending. |
+| Change Request Analysis | [Analysis, ranking, and selection](docs/a4/analysis.md) |
+| Quality Requirement and Evidence | [Shared quality requirement](docs/a4/quality-requirement.md) · Austin: [evidence](docs/a4/evidence-living.md), [session logs](docs/a4/session-logs-living/) · Timothy: [evidence](docs/a4/evidence-accumulated.md), [session logs](docs/a4/session-logs-accumulated/) · Carl: [evidence](docs/a4/evidence-discarded.md), [session logs](docs/a4/session-logs-discarded/) |
+| Traceability Matrix | [V2 baseline and selected V3 requirements](docs/traceability-v2.md) |
+| Learning Log | [Assignment 4 learning log](docs/a4/learning-log-a4.md) |
+
 ## Requirements and evaluation evidence
 
 - [V1 requirements traceability matrix on v1](https://github.com/CarlPatel/HW3-Spec-Driven-Development/blob/v1/traceability.md) · [main copy](traceability.md)
-- [V2 requirements traceability matrix on v2](https://github.com/CarlPatel/HW3-Spec-Driven-Development/blob/v2/docs/traceability-v2.md) · [main copy](docs/traceability-v2.md)
+- [V2 requirements traceability matrix on v2](https://github.com/CarlPatel/HW3-Spec-Driven-Development/blob/v2/docs/traceability-v2.md) · [matrix extended for V3](docs/traceability-v2.md)
 - [V1 evaluation findings F-01–F-05](step4-evaluation/findings.md)
 - [Browser observations and evidence](step4-evaluation/evidence/README.md)
 - [Interview evidence locators](evidence/interview-evidence.csv)
@@ -82,6 +93,14 @@ and goal relationships) and jointly authored the supplied learning log.
   the Requirements Traceability Matrix.
 - **AI assistance:** Technical specification/planning, implementation, technical evaluation
   and verification support, and repository organization.
+
+### Assignment 4 contributions
+
+The team analyzed and ranked the change requests and specified the shared quality requirement for A4-CR-4.
+
+- **Austin Huang — Living spec.** Updated the existing specification, implemented the change, and documented the evaluation and fresh-session probes.
+- **Timothy Zhang — Accumulated changes.** Added a separate CR-4 spec, plan, and tasks while preserving the earlier specs. Implemented the change and documented the evaluation and fresh-session probes.
+- **Carl Patel — Discarded spec.** Specified and implemented CR-4 in the isolated Discarded checkout, documented the evaluation and fresh-session probes, and personally reran revised AC-3.
 
 ## Repository access
 
