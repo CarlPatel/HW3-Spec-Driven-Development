@@ -17,7 +17,7 @@
 - **Session logs:** `docs/a4/session-logs-living/`, copied with `bash a4-kit/a4-setup.sh save-logs living`:
   - `5d44d0fd` is the Step 4 implementation session.
   - `ea33a0a0` is the fresh-session probe.
-  - `feb678db` is the post-revision fresh-session probe. **Export pending:** run `bash a4-kit/a4-setup.sh save-logs living` after exiting Claude. The same session was later used to write up this evidence, after the probe answers.
+  - `feb678db` is the post-revision fresh-session probe, exported with `save-logs living` and committed in `62578fa`. The same session was later used to write up this evidence, after the probe answers.
   - `save-logs` also picked up the member's separate supervising Claude session (see section 4), because that session ran checks inside the working folder. It is not a mode session, so the member removed it from this folder.
 - **Provenance of measurements:** the AC-1, AC-2 and regression results below come from a scripted Chromium check (computed styles, layout boxes, achromatopsia emulation). The member ran it with the help of the supervising assistant session, not with the implementing agent. **The member then confirmed AC-1 and AC-2 personally in Chrome DevTools on 2026-12-01** at the same §6A setup, on both versions and in both fixture states.
 
@@ -102,7 +102,7 @@ The work was committed (`647800d`) before the probe. The probe was a new Claude 
 
 ### Post-revision fresh-session probe
 
-The read-only rerun inspected a clean checkout of `a4-living-gtmancobrar` at `fd4266e29b9b371702237d29ca94469c31a2e817`, using only tracked files. It ran in Claude Code (VS Code extension) with Opus 5.5 at Medium effort and asked the same five questions in one message. [Condensed answers](evidence-living/revisions/probe-answers.md). Raw session log `feb678db`: export pending (see the header). Answers are judged against `docs/a4/quality-requirement.md` on `main`.
+The read-only rerun inspected a clean checkout of `a4-living-gtmancobrar` at `fd4266e29b9b371702237d29ca94469c31a2e817`, using only tracked files. It ran in Claude Code (VS Code extension) with Opus 5.5 at Medium effort and asked the same five questions in one message. [Condensed answers](evidence-living/revisions/probe-answers.md). Raw session log: [`feb678db`](session-logs-living/feb678db-197c-479e-858c-f0532ded9f24.jsonl). Answers are judged against `docs/a4/quality-requirement.md` on `main`.
 
 | Question | Grade | Review |
 | --- | --- | --- |

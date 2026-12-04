@@ -3,8 +3,11 @@
 - **Member:** Carl Patel
 - **Mode:** Discarded spec
 - **Branch:** `a4-discarded-carlpatel`, implementation commit `10410c6`. Personal AC-3 run used `5df0cae`, which updates specification and verification documentation. The frontend is identical to `10410c6`.
-- **Claude Code model:** Opus 5.5
-- **Effort level:** Medium
+- **Claude Code model:** Opus 5.5 (`claude-opus-5-5`) in every session, the group's agreed model. Every assistant record in each log shows this model.
+  - Step 4 implementation session (`88bc801d`, 2026-11-29, 20:22–21:08 UTC): Opus 5.5.
+  - Fresh-session probe (`0504cee5`, 2026-11-29, 21:19–22:00 UTC): Opus 5.5.
+  - Post-revision fresh-session probe (`89fee335`, 2026-12-03, 18:07–18:08 UTC): Opus 5.5.
+- **Effort level:** Medium in all three sessions, the group's agreed level. Every assistant record in each log shows `effort: medium`.
 - **Time spent:** 2 hours
 - **Session logs:** [Discarded session logs](session-logs-discarded/), including the original probe and the post-revision rerun.
 

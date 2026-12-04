@@ -13,7 +13,7 @@
   - `/memory` and `/status` do not appear in the Step 4 log. The model and effort above are taken from the log records.
 - **Time spent:**
   - Step 4 session: 11:47–14:04 ET on November 30, 2026 (about 2 h 15 min wall clock).
-  - Step 5 fresh-session probe: **2 min 9 s of logged wall-clock time** (December 1, 2026, 1:04:22–1:06:31 p.m. ET, first user record through last assistant record in the probe log). _Add time spent on personal DevTools checks, tablet trials, and documentation for the full Step 5 total_.
+  - Step 5 fresh-session probe: **2 min 9 s of logged wall-clock time** (December 1, 2026, 1:04:22–1:06:31 p.m. ET, first user record through last assistant record in the probe log). Time spent on personal DevTools checks and documentation was not logged and is not included.
 - **Session logs:** [`docs/a4/session-logs-accumulated/`](session-logs-accumulated/), copied with `bash a4-kit/a4-setup.sh save-logs accumulated` after the probe.
   - `3161b934-…jsonl`: the Step 4 implementation session.
   - `a43e5c96-…jsonl`: the original, pre-revision probe.
