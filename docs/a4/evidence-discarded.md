@@ -5,7 +5,7 @@
 - **Branch:** `a4-discarded-carlpatel`, implementation commit `10410c6`. Personal AC-3 run used `5df0cae`, which updates specification and verification documentation. The frontend is identical to `10410c6`.
 - **Claude Code model:** Opus 5.5
 - **Effort level:** Medium
-- **Time spent:** 1 hour
+- **Time spent:** 2 hours
 - **Session logs:** [Discarded session logs](session-logs-discarded/), including the original probe and the post-revision rerun.
 
 ## 1. Acceptance criteria
