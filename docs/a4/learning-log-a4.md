@@ -38,7 +38,7 @@ The first implementation clause checked out the main branch where there were A3 
 
 Then Claude needed some clarification of V2’s “Not acknowledged” label, which I helped it through and made some personal judgment calls that eventually made my branch visually the best and chosen for V3. This included questions about how the font should be changed, and if icons were needed or the subtext. This was a requirement issue, since V2 already had the deployment meeting its acceptance criteria, but then I updated it and everything needed to meet my new acceptance criteria with the new requirement.
 
-I also had some trouble with the [spec.md](http://spec.md) files and [plan.md](http://plan.md) files having contradictory statements, between draft and approved, but those I manually fixed.
+I also had some trouble with the spec.md files and plan.md files having contradictory statements, between draft and approved, but those I manually fixed.
 
 My fresh session probe only scored a 1/5, but with 4 partially answered, and it preserved the handover labels, row content and its location. The probe found no conflicting duplicate behavior outside the draft vs approved label, but that didn’t affect any functionality. It also missed some rationale for the legibility threshold and older row rules, but the results still ended up pretty fine and passed all the tests we defined for it.
 
